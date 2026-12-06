@@ -12,7 +12,7 @@
 
 | Что | Где |
 |---|---|
-| Проект Construct 3 (`.c3p`) | [Скачать напрямую](https://manushaaaa.github.io/nocturne-circus/construct/Nocturne-Circus.c3p) |
+| Проект Construct 3 (`.c3p`) | [Скачать напрямую](https://manushaaaa.github.io/nocturne-circus/construct/Nocturne-Circus-Events.c3p) |
 | Всё вместе: игра, исходники, Construct, документы | [Архив (83 МБ)](https://github.com/manushaaaa/nocturne-circus/releases/latest) |
 
 Ни ссылка на игру, ни файлы не требуют входа в аккаунт.
@@ -34,7 +34,7 @@
 
 - `index.html` — вся игра одним файлом, спрайты вшиты в base64. Открывается двойным
   щелчком, интернет не нужен.
-- `construct/Nocturne-Circus.c3p` — полный проект Construct 3: четыре сцены
+- `construct/Nocturne-Circus-Events.c3p` — полный проект Construct 3: четыре сцены
   (три уровня и финал), платформер на событиях — движение, прыжок, шестерёнки,
   здоровье, бой с боссом. Таблица событий разбита на группы.
 - `docs/` — описание проекта и дневник разработки.

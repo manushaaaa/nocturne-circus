@@ -7,7 +7,7 @@ NOCTURNE CIRCUS — что внутри и как открыть
    пробел — прыжок, Shift — смена формы, J — атака, E — подобрать шестерёнку,
    Esc — пауза.
 
-2. Construct/Nocturne-Circus.c3p
+2. Construct/Nocturne-Circus-Events.c3p
    Проект Construct 3. Открывается в редакторе editor.construct.net:
    «Открыть проект» → «С этого устройства» → выбрать файл.
    Внутри четыре сцены: Level 1, Level 2 (яма и платформы), Level 3 (босс)
