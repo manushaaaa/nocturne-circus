@@ -1,0 +1,50 @@
+{
+  "name": "HitBox",
+  "plugin-id": "Sprite",
+  "sid": 647270745699749,
+  "isGlobal": false,
+  "instanceVariables": [
+    {
+      "name": "hit",
+      "type": "number",
+      "desc": "Уже попал",
+      "sid": 455729945110459
+    }
+  ],
+  "behaviorTypes": [
+    {
+      "behaviorId": "Timer",
+      "name": "Timer",
+      "sid": 872162175925773
+    }
+  ],
+  "effectTypes": [],
+  "animations": {
+    "items": [
+      {
+        "frames": [
+          {
+            "width": 60,
+            "height": 60,
+            "originX": 0.5,
+            "originY": 0.5,
+            "originalSource": "",
+            "exportFormat": "png",
+            "exportQuality": 0.8,
+            "imageSpriteId": 405,
+            "useCollisionPoly": true,
+            "duration": 1
+          }
+        ],
+        "sid": 695988846330913,
+        "name": "Default",
+        "isLooping": false,
+        "isPingPong": false,
+        "repeatCount": 1,
+        "repeatTo": 0,
+        "speed": 5
+      }
+    ],
+    "subfolders": []
+  }
+}

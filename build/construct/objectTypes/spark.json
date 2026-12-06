@@ -1,0 +1,43 @@
+{
+  "name": "Spark",
+  "plugin-id": "Sprite",
+  "sid": 234282418362384,
+  "isGlobal": false,
+  "instanceVariables": [],
+  "behaviorTypes": [
+    {
+      "behaviorId": "Bullet",
+      "name": "Bullet",
+      "sid": 513914066458741
+    }
+  ],
+  "effectTypes": [],
+  "animations": {
+    "items": [
+      {
+        "frames": [
+          {
+            "width": 12,
+            "height": 12,
+            "originX": 0.5,
+            "originY": 0.5,
+            "originalSource": "",
+            "exportFormat": "png",
+            "exportQuality": 0.8,
+            "imageSpriteId": 401,
+            "useCollisionPoly": true,
+            "duration": 1
+          }
+        ],
+        "sid": 498545782848313,
+        "name": "Default",
+        "isLooping": false,
+        "isPingPong": false,
+        "repeatCount": 1,
+        "repeatTo": 0,
+        "speed": 5
+      }
+    ],
+    "subfolders": []
+  }
+}

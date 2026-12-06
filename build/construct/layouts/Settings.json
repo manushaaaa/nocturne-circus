@@ -1,0 +1,227 @@
+{
+  "name": "Settings",
+  "layers": [
+    {
+      "name": "Scene",
+      "overriden": 0,
+      "instances": [
+        {
+          "type": "Background",
+          "properties": {
+            "initially-visible": true,
+            "initial-animation": "Default",
+            "initial-frame": 0,
+            "enable-collisions": true,
+            "live-preview": false
+          },
+          "uid": 97,
+          "instanceVariables": {},
+          "behaviors": {},
+          "world": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "originX": 0,
+            "originY": 0,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        }
+      ],
+      "sid": 367504822940116,
+      "effectTypes": [],
+      "isInitiallyVisible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "backgroundColor": [
+        0.02,
+        0.01,
+        0.06,
+        1
+      ],
+      "isTransparent": true,
+      "parallaxX": 1.0,
+      "parallaxY": 1.0,
+      "scaleRate": 1,
+      "forceOwnTexture": false,
+      "useRenderCells": false,
+      "blendMode": "normal",
+      "global": false,
+      "zElevation": 0
+    },
+    {
+      "name": "UI",
+      "overriden": 0,
+      "instances": [
+        {
+          "type": "Settings_Title",
+          "properties": {
+            "text": "УПРАВЛЕНИЕ",
+            "enable-bbcode": false,
+            "font": "Arial",
+            "size": 32,
+            "line-height": 0,
+            "bold": true,
+            "italic": false,
+            "color": [
+              1,
+              0.86,
+              0.62,
+              1
+            ],
+            "horizontal-alignment": "left",
+            "vertical-alignment": "top",
+            "wrapping": "word",
+            "initially-visible": true,
+            "origin": "top-left"
+          },
+          "uid": 98,
+          "instanceVariables": {},
+          "behaviors": {},
+          "world": {
+            "x": 120,
+            "y": 90,
+            "width": 1040,
+            "height": 50,
+            "originX": 0,
+            "originY": 0,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        },
+        {
+          "type": "Settings_Text",
+          "properties": {
+            "text": "A / D или стрелки — идти\nПРОБЕЛ или W / вверх — прыжок\nSHIFT — сменить форму\nJ или ЛКМ — удар\nESC — пауза\n\nМаленький Клёпа: 3 сердца, быстрый, двойной прыжок,\nбросает нос. Большой: 6 сердец, сильный удар,\nно не прыгает.",
+            "enable-bbcode": false,
+            "font": "Arial",
+            "size": 18,
+            "line-height": 0,
+            "bold": false,
+            "italic": false,
+            "color": [
+              1,
+              0.86,
+              0.62,
+              1
+            ],
+            "horizontal-alignment": "left",
+            "vertical-alignment": "top",
+            "wrapping": "word",
+            "initially-visible": true,
+            "origin": "top-left"
+          },
+          "uid": 99,
+          "instanceVariables": {},
+          "behaviors": {},
+          "world": {
+            "x": 120,
+            "y": 170,
+            "width": 1040,
+            "height": 330,
+            "originX": 0,
+            "originY": 0,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        },
+        {
+          "type": "Settings_Back",
+          "properties": {
+            "text": "НАЗАД",
+            "enable-bbcode": false,
+            "font": "Arial",
+            "size": 22,
+            "line-height": 0,
+            "bold": false,
+            "italic": false,
+            "color": [
+              1,
+              0.86,
+              0.62,
+              1
+            ],
+            "horizontal-alignment": "center",
+            "vertical-alignment": "top",
+            "wrapping": "word",
+            "initially-visible": true,
+            "origin": "top-left"
+          },
+          "uid": 100,
+          "instanceVariables": {},
+          "behaviors": {},
+          "world": {
+            "x": 500,
+            "y": 580,
+            "width": 280,
+            "height": 46,
+            "originX": 0,
+            "originY": 0,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        }
+      ],
+      "sid": 876787231798324,
+      "effectTypes": [],
+      "isInitiallyVisible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "backgroundColor": [
+        0.02,
+        0.01,
+        0.06,
+        1
+      ],
+      "isTransparent": true,
+      "parallaxX": 0,
+      "parallaxY": 0,
+      "scaleRate": 1,
+      "forceOwnTexture": false,
+      "useRenderCells": false,
+      "blendMode": "normal",
+      "global": false,
+      "zElevation": 0
+    }
+  ],
+  "sid": 150473141033017,
+  "nonworld-instances": [],
+  "effectTypes": [],
+  "width": 1280,
+  "height": 720,
+  "unboundedScrolling": false,
+  "eventSheet": "Game"
+}

@@ -1,0 +1,37 @@
+{
+  "name": "Trampoline",
+  "plugin-id": "Sprite",
+  "sid": 456577215566520,
+  "isGlobal": false,
+  "instanceVariables": [],
+  "behaviorTypes": [],
+  "effectTypes": [],
+  "animations": {
+    "items": [
+      {
+        "frames": [
+          {
+            "width": 64,
+            "height": 20,
+            "originX": 0.5,
+            "originY": 1,
+            "originalSource": "",
+            "exportFormat": "png",
+            "exportQuality": 0.8,
+            "imageSpriteId": 403,
+            "useCollisionPoly": true,
+            "duration": 1
+          }
+        ],
+        "sid": 176919697228730,
+        "name": "Default",
+        "isLooping": false,
+        "isPingPong": false,
+        "repeatCount": 1,
+        "repeatTo": 0,
+        "speed": 5
+      }
+    ],
+    "subfolders": []
+  }
+}

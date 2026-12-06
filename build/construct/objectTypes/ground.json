@@ -1,0 +1,26 @@
+{
+  "name": "Ground",
+  "plugin-id": "TiledBg",
+  "sid": 204822247994052,
+  "isGlobal": false,
+  "instanceVariables": [],
+  "behaviorTypes": [
+    {
+      "behaviorId": "solid",
+      "name": "Solid",
+      "sid": 344714316704132
+    }
+  ],
+  "effectTypes": [],
+  "image": {
+    "width": 64,
+    "height": 64,
+    "originX": 0,
+    "originY": 0,
+    "originalSource": "",
+    "exportFormat": "png",
+    "exportQuality": 0.8,
+    "imageSpriteId": 964,
+    "useCollisionPoly": true
+  }
+}

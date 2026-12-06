@@ -1,0 +1,9 @@
+{
+  "name": "HUD_Hint",
+  "plugin-id": "Text",
+  "sid": 400148649121760,
+  "isGlobal": false,
+  "instanceVariables": [],
+  "behaviorTypes": [],
+  "effectTypes": []
+}

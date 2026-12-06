@@ -1,0 +1,991 @@
+{
+  "name": "Level 1",
+  "layers": [
+    {
+      "name": "Scene",
+      "overriden": 0,
+      "instances": [
+        {
+          "type": "Background",
+          "properties": {
+            "initially-visible": true,
+            "initial-animation": "Default",
+            "initial-frame": 0,
+            "enable-collisions": true,
+            "live-preview": false
+          },
+          "uid": 25,
+          "instanceVariables": {},
+          "behaviors": {},
+          "world": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "originX": 0,
+            "originY": 0,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        },
+        {
+          "type": "Ground",
+          "properties": {
+            "initially-visible": true,
+            "origin": "top-left",
+            "image-offset-x": 0,
+            "image-offset-y": 0,
+            "image-scale-x": 1,
+            "image-scale-y": 1,
+            "image-angle": 0
+          },
+          "uid": 1,
+          "instanceVariables": {},
+          "behaviors": {
+            "Solid": {
+              "properties": {
+                "enabled": true,
+                "tags": ""
+              }
+            }
+          },
+          "world": {
+            "x": 0,
+            "y": 600,
+            "width": 1280,
+            "height": 120,
+            "originX": 0,
+            "originY": 0,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        },
+        {
+          "type": "Cage",
+          "properties": {
+            "initially-visible": true,
+            "initial-animation": "Default",
+            "initial-frame": 0,
+            "enable-collisions": true,
+            "live-preview": false
+          },
+          "uid": 2,
+          "instanceVariables": {},
+          "behaviors": {
+            "Solid": {
+              "properties": {
+                "enabled": true,
+                "tags": ""
+              }
+            }
+          },
+          "world": {
+            "x": 400,
+            "y": 600,
+            "width": 220,
+            "height": 152,
+            "originX": 0.5,
+            "originY": 1,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        },
+        {
+          "type": "Cage",
+          "properties": {
+            "initially-visible": true,
+            "initial-animation": "Default",
+            "initial-frame": 0,
+            "enable-collisions": true,
+            "live-preview": false
+          },
+          "uid": 3,
+          "instanceVariables": {},
+          "behaviors": {
+            "Solid": {
+              "properties": {
+                "enabled": true,
+                "tags": ""
+              }
+            }
+          },
+          "world": {
+            "x": 1000,
+            "y": 600,
+            "width": 220,
+            "height": 152,
+            "originX": 0.5,
+            "originY": 1,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        },
+        {
+          "type": "Crates",
+          "properties": {
+            "initially-visible": true,
+            "initial-animation": "Default",
+            "initial-frame": 0,
+            "enable-collisions": true,
+            "live-preview": false
+          },
+          "uid": 4,
+          "instanceVariables": {},
+          "behaviors": {
+            "Solid": {
+              "properties": {
+                "enabled": true,
+                "tags": ""
+              }
+            }
+          },
+          "world": {
+            "x": 700,
+            "y": 600,
+            "width": 110,
+            "height": 76,
+            "originX": 0.5,
+            "originY": 1,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        },
+        {
+          "type": "Crates",
+          "properties": {
+            "initially-visible": true,
+            "initial-animation": "Default",
+            "initial-frame": 0,
+            "enable-collisions": true,
+            "live-preview": false
+          },
+          "uid": 5,
+          "instanceVariables": {},
+          "behaviors": {
+            "Solid": {
+              "properties": {
+                "enabled": true,
+                "tags": ""
+              }
+            }
+          },
+          "world": {
+            "x": 1150,
+            "y": 600,
+            "width": 110,
+            "height": 76,
+            "originX": 0.5,
+            "originY": 1,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        },
+        {
+          "type": "Rail",
+          "properties": {
+            "initially-visible": true,
+            "initial-animation": "Default",
+            "initial-frame": 0,
+            "enable-collisions": true,
+            "live-preview": false
+          },
+          "uid": 6,
+          "instanceVariables": {},
+          "behaviors": {},
+          "world": {
+            "x": 150,
+            "y": 600,
+            "width": 100,
+            "height": 10,
+            "originX": 0.5,
+            "originY": 1,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        },
+        {
+          "type": "Spike",
+          "properties": {
+            "initially-visible": true,
+            "initial-animation": "Default",
+            "initial-frame": 0,
+            "enable-collisions": true,
+            "live-preview": false
+          },
+          "uid": 7,
+          "instanceVariables": {},
+          "behaviors": {},
+          "world": {
+            "x": 560,
+            "y": 600,
+            "width": 48,
+            "height": 24,
+            "originX": 0.5,
+            "originY": 1,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        },
+        {
+          "type": "Trampoline",
+          "properties": {
+            "initially-visible": true,
+            "initial-animation": "Default",
+            "initial-frame": 0,
+            "enable-collisions": true,
+            "live-preview": false
+          },
+          "uid": 8,
+          "instanceVariables": {},
+          "behaviors": {},
+          "world": {
+            "x": 840,
+            "y": 600,
+            "width": 64,
+            "height": 20,
+            "originX": 0.5,
+            "originY": 1,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        },
+        {
+          "type": "Shooter",
+          "properties": {
+            "initially-visible": true,
+            "initial-animation": "Variants",
+            "initial-frame": 0,
+            "enable-collisions": true,
+            "live-preview": false
+          },
+          "uid": 9,
+          "instanceVariables": {},
+          "behaviors": {
+            "LOS": {
+              "properties": {
+                "obstacles": "solids",
+                "range": 410,
+                "cone-of-view": 360,
+                "use-collision-cells": true
+              }
+            },
+            "Timer": {
+              "properties": {}
+            }
+          },
+          "world": {
+            "x": 1250,
+            "y": 600,
+            "width": 98,
+            "height": 130,
+            "originX": 0.5,
+            "originY": 1,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        },
+        {
+          "type": "Gear",
+          "properties": {
+            "initially-visible": true,
+            "initial-animation": "Default",
+            "initial-frame": 0,
+            "enable-collisions": true,
+            "live-preview": false
+          },
+          "uid": 10,
+          "instanceVariables": {},
+          "behaviors": {},
+          "world": {
+            "x": 200,
+            "y": 556,
+            "width": 32,
+            "height": 32,
+            "originX": 0.5,
+            "originY": 0.5,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        },
+        {
+          "type": "Gear",
+          "properties": {
+            "initially-visible": true,
+            "initial-animation": "Default",
+            "initial-frame": 0,
+            "enable-collisions": true,
+            "live-preview": false
+          },
+          "uid": 11,
+          "instanceVariables": {},
+          "behaviors": {},
+          "world": {
+            "x": 560,
+            "y": 556,
+            "width": 32,
+            "height": 32,
+            "originX": 0.5,
+            "originY": 0.5,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        },
+        {
+          "type": "Gear",
+          "properties": {
+            "initially-visible": true,
+            "initial-animation": "Default",
+            "initial-frame": 0,
+            "enable-collisions": true,
+            "live-preview": false
+          },
+          "uid": 12,
+          "instanceVariables": {},
+          "behaviors": {},
+          "world": {
+            "x": 620,
+            "y": 556,
+            "width": 32,
+            "height": 32,
+            "originX": 0.5,
+            "originY": 0.5,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        },
+        {
+          "type": "Gear",
+          "properties": {
+            "initially-visible": true,
+            "initial-animation": "Default",
+            "initial-frame": 0,
+            "enable-collisions": true,
+            "live-preview": false
+          },
+          "uid": 13,
+          "instanceVariables": {},
+          "behaviors": {},
+          "world": {
+            "x": 820,
+            "y": 556,
+            "width": 32,
+            "height": 32,
+            "originX": 0.5,
+            "originY": 0.5,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        },
+        {
+          "type": "Gear",
+          "properties": {
+            "initially-visible": true,
+            "initial-animation": "Default",
+            "initial-frame": 0,
+            "enable-collisions": true,
+            "live-preview": false
+          },
+          "uid": 14,
+          "instanceVariables": {},
+          "behaviors": {},
+          "world": {
+            "x": 1160,
+            "y": 480,
+            "width": 32,
+            "height": 32,
+            "originX": 0.5,
+            "originY": 0.5,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        },
+        {
+          "type": "Gear",
+          "properties": {
+            "initially-visible": true,
+            "initial-animation": "Default",
+            "initial-frame": 0,
+            "enable-collisions": true,
+            "live-preview": false
+          },
+          "uid": 15,
+          "instanceVariables": {},
+          "behaviors": {},
+          "world": {
+            "x": 1230,
+            "y": 556,
+            "width": 32,
+            "height": 32,
+            "originX": 0.5,
+            "originY": 0.5,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        },
+        {
+          "type": "Enemy",
+          "properties": {
+            "initially-visible": true,
+            "initial-animation": "Variants",
+            "initial-frame": 0,
+            "enable-collisions": true,
+            "live-preview": false
+          },
+          "uid": 16,
+          "instanceVariables": {},
+          "behaviors": {
+            "Sine": {
+              "properties": {
+                "movement": "horizontal",
+                "wave": "sine",
+                "period": 3.0,
+                "period-random": 0,
+                "period-offset": 0,
+                "period-offset-random": 0,
+                "magnitude": 60,
+                "magnitude-random": 0,
+                "enabled": true,
+                "live-preview": false
+              }
+            },
+            "Timer": {
+              "properties": {}
+            },
+            "LOS": {
+              "properties": {
+                "obstacles": "solids",
+                "range": 320,
+                "cone-of-view": 360,
+                "use-collision-cells": true
+              }
+            }
+          },
+          "world": {
+            "x": 620,
+            "y": 600,
+            "width": 98,
+            "height": 130,
+            "originX": 0.5,
+            "originY": 1,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        },
+        {
+          "type": "Enemy",
+          "properties": {
+            "initially-visible": true,
+            "initial-animation": "Variants",
+            "initial-frame": 0,
+            "enable-collisions": true,
+            "live-preview": false
+          },
+          "uid": 17,
+          "instanceVariables": {},
+          "behaviors": {
+            "Sine": {
+              "properties": {
+                "movement": "horizontal",
+                "wave": "sine",
+                "period": 3.0,
+                "period-random": 0,
+                "period-offset": 0,
+                "period-offset-random": 0,
+                "magnitude": 60,
+                "magnitude-random": 0,
+                "enabled": true,
+                "live-preview": false
+              }
+            },
+            "Timer": {
+              "properties": {}
+            },
+            "LOS": {
+              "properties": {
+                "obstacles": "solids",
+                "range": 320,
+                "cone-of-view": 360,
+                "use-collision-cells": true
+              }
+            }
+          },
+          "world": {
+            "x": 900,
+            "y": 600,
+            "width": 98,
+            "height": 130,
+            "originX": 0.5,
+            "originY": 1,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        },
+        {
+          "type": "Enemy",
+          "properties": {
+            "initially-visible": true,
+            "initial-animation": "Variants",
+            "initial-frame": 0,
+            "enable-collisions": true,
+            "live-preview": false
+          },
+          "uid": 18,
+          "instanceVariables": {},
+          "behaviors": {
+            "Sine": {
+              "properties": {
+                "movement": "horizontal",
+                "wave": "sine",
+                "period": 3.0,
+                "period-random": 0,
+                "period-offset": 0,
+                "period-offset-random": 0,
+                "magnitude": 60,
+                "magnitude-random": 0,
+                "enabled": true,
+                "live-preview": false
+              }
+            },
+            "Timer": {
+              "properties": {}
+            },
+            "LOS": {
+              "properties": {
+                "obstacles": "solids",
+                "range": 320,
+                "cone-of-view": 360,
+                "use-collision-cells": true
+              }
+            }
+          },
+          "world": {
+            "x": 1210,
+            "y": 600,
+            "width": 98,
+            "height": 130,
+            "originX": 0.5,
+            "originY": 1,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        },
+        {
+          "type": "Player_Base",
+          "properties": {
+            "initially-visible": true,
+            "initial-animation": "Default",
+            "initial-frame": 0,
+            "enable-collisions": true,
+            "live-preview": false
+          },
+          "uid": 19,
+          "instanceVariables": {},
+          "behaviors": {
+            "Platform": {
+              "properties": {
+                "max-speed": 300,
+                "acceleration": 1500,
+                "deceleration": 1500,
+                "jump-strength": 760,
+                "gravity": 1500,
+                "max-fall-speed": 1000,
+                "double-jump": false,
+                "jump-sustain": 0,
+                "default-controls": false,
+                "enabled": true
+              }
+            }
+          },
+          "world": {
+            "x": 90,
+            "y": 600,
+            "width": 27,
+            "height": 42,
+            "originX": 0.5,
+            "originY": 1,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        },
+        {
+          "type": "Clown",
+          "properties": {
+            "initially-visible": true,
+            "initial-animation": "Walk_Down",
+            "initial-frame": 0,
+            "enable-collisions": true,
+            "live-preview": false
+          },
+          "uid": 20,
+          "instanceVariables": {},
+          "behaviors": {},
+          "world": {
+            "x": 90,
+            "y": 600,
+            "width": 118,
+            "height": 158,
+            "originX": 0.5,
+            "originY": 1,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        }
+      ],
+      "sid": 864654904289625,
+      "effectTypes": [],
+      "isInitiallyVisible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "backgroundColor": [
+        0.02,
+        0.01,
+        0.06,
+        1
+      ],
+      "isTransparent": true,
+      "parallaxX": 1.0,
+      "parallaxY": 1.0,
+      "scaleRate": 1,
+      "forceOwnTexture": false,
+      "useRenderCells": false,
+      "blendMode": "normal",
+      "global": false,
+      "zElevation": 0
+    },
+    {
+      "name": "UI",
+      "overriden": 0,
+      "instances": [
+        {
+          "type": "HUD_Gears",
+          "properties": {
+            "text": "ШЕСТЕРЁНКИ: 0 / 5",
+            "enable-bbcode": false,
+            "font": "Arial",
+            "size": 18,
+            "line-height": 0,
+            "bold": false,
+            "italic": false,
+            "color": [
+              1,
+              0.86,
+              0.62,
+              1
+            ],
+            "horizontal-alignment": "left",
+            "vertical-alignment": "top",
+            "wrapping": "word",
+            "initially-visible": true,
+            "origin": "top-left"
+          },
+          "uid": 21,
+          "instanceVariables": {},
+          "behaviors": {},
+          "world": {
+            "x": 20,
+            "y": 14,
+            "width": 380,
+            "height": 26,
+            "originX": 0,
+            "originY": 0,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        },
+        {
+          "type": "HUD_HP",
+          "properties": {
+            "text": "♥♥♥",
+            "enable-bbcode": false,
+            "font": "Arial",
+            "size": 18,
+            "line-height": 0,
+            "bold": false,
+            "italic": false,
+            "color": [
+              1,
+              0.86,
+              0.62,
+              1
+            ],
+            "horizontal-alignment": "left",
+            "vertical-alignment": "top",
+            "wrapping": "word",
+            "initially-visible": true,
+            "origin": "top-left"
+          },
+          "uid": 22,
+          "instanceVariables": {},
+          "behaviors": {},
+          "world": {
+            "x": 20,
+            "y": 42,
+            "width": 200,
+            "height": 26,
+            "originX": 0,
+            "originY": 0,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        },
+        {
+          "type": "HUD_Hint",
+          "properties": {
+            "text": "A / D — идти · ПРОБЕЛ — прыжок · J — удар",
+            "enable-bbcode": false,
+            "font": "Arial",
+            "size": 13,
+            "line-height": 0,
+            "bold": false,
+            "italic": false,
+            "color": [
+              1,
+              0.86,
+              0.62,
+              1
+            ],
+            "horizontal-alignment": "left",
+            "vertical-alignment": "top",
+            "wrapping": "word",
+            "initially-visible": true,
+            "origin": "top-left"
+          },
+          "uid": 23,
+          "instanceVariables": {},
+          "behaviors": {},
+          "world": {
+            "x": 20,
+            "y": 70,
+            "width": 620,
+            "height": 22,
+            "originX": 0,
+            "originY": 0,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        },
+        {
+          "type": "Pause_Text",
+          "properties": {
+            "text": "ПАУЗА",
+            "enable-bbcode": false,
+            "font": "Arial",
+            "size": 34,
+            "line-height": 0,
+            "bold": false,
+            "italic": false,
+            "color": [
+              1,
+              0.86,
+              0.62,
+              1
+            ],
+            "horizontal-alignment": "center",
+            "vertical-alignment": "top",
+            "wrapping": "word",
+            "initially-visible": false,
+            "origin": "top-left"
+          },
+          "uid": 24,
+          "instanceVariables": {},
+          "behaviors": {},
+          "world": {
+            "x": 540,
+            "y": 320,
+            "width": 200,
+            "height": 50,
+            "originX": 0,
+            "originY": 0,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        }
+      ],
+      "sid": 309064774788796,
+      "effectTypes": [],
+      "isInitiallyVisible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "backgroundColor": [
+        0.02,
+        0.01,
+        0.06,
+        1
+      ],
+      "isTransparent": true,
+      "parallaxX": 0,
+      "parallaxY": 0,
+      "scaleRate": 1,
+      "forceOwnTexture": false,
+      "useRenderCells": false,
+      "blendMode": "normal",
+      "global": false,
+      "zElevation": 0
+    }
+  ],
+  "sid": 218698014968861,
+  "nonworld-instances": [],
+  "effectTypes": [],
+  "width": 1280,
+  "height": 720,
+  "unboundedScrolling": false,
+  "eventSheet": "Game"
+}

@@ -255,7 +255,8 @@ for tn in ("HUD_Gears", "HUD_HP", "HUD_Hint", "Boss_HP", "Win_Text", "Win_Sub",
            "Menu_Title", "Menu_Sub", "Menu_New", "Menu_Continue", "Menu_Settings", "Menu_Hint",
            "Diary_Title", "Diary_Text", "Diary_Next",
            "Shop_Title", "Shop_Coins", "Shop_HP", "Shop_Speed", "Shop_Damage", "Shop_Next",
-           "Win_Title", "Win_Menu", "Pause_Text"):
+           "Win_Title", "Win_Menu", "Pause_Text",
+           "Settings_Title", "Settings_Text", "Settings_Back"):
     objects[tn] = text_object(tn)
 
 objects["Keyboard"] = {"name": "Keyboard", "plugin-id": "Keyboard", "sid": sid(),
@@ -461,6 +462,17 @@ WIN = layout("Win", [
 for lv in (MENU, DIARY, SHOP, WIN):
     write_json(os.path.join("layouts", lv["name"] + ".json"), lv)
 
+# ---------------- settings ----------------
+SETTINGS = layout("Settings", [
+    layer("Scene", [background()]),
+    layer("UI", [
+        text_instance("Settings_Title", "УПРАВЛЕНИЕ", 120, 90, 1040, 50, size=32, bold=True),
+        text_instance("Settings_Text", "A / D или стрелки — идти\nПРОБЕЛ или W / вверх — прыжок\nSHIFT — сменить форму\nJ или ЛКМ — удар\nESC — пауза\n\nМаленький Клёпа: 3 сердца, быстрый, двойной прыжок,\nбросает нос. Большой: 6 сердец, сильный удар,\nно не прыгает.", 120, 170, 1040, 330, size=18),
+        text_instance("Settings_Back", "НАЗАД", 500, 580, 280, 46, size=22, align="center"),
+    ], 0),
+])
+write_json(os.path.join("layouts", "Settings.json"), SETTINGS)
+
 # ---------------- event sheet ----------------
 def c(id, obj="System", params=None, behavior=None, inverted=False):
     d = {"id": id, "objectClass": obj, "sid": sid()}
@@ -623,6 +635,37 @@ events.append(group("Управление", "Стрелки или WASD. Пры�
     block([key_down(37), key_down(65)], [set_var("dir", "-1"), sim("left")], is_or=True),
     block([key_down(39), key_down(68)], [set_var("dir", "1"), sim("right")], is_or=True),
     block([key_pressed(32), key_pressed(38), key_pressed(87)], [sim("jump")], is_or=True),
+    comment("Отталкивание от стены: маленький Клёпа может прыгнуть от неё в воздухе."),
+    block([key_pressed(32), c("is-on-floor", "Player_Base", behavior="Platform", inverted=True),
+           c("is-by-wall", "Player_Base", {"side": "left"}, behavior="Platform")], [
+        a("set-vector-y", "Player_Base", {"vector-y": "-700"}, behavior="Platform"),
+        a("set-vector-x", "Player_Base", {"vector-x": "320"}, behavior="Platform"),
+    ]),
+    block([key_pressed(38), c("is-on-floor", "Player_Base", behavior="Platform", inverted=True),
+           c("is-by-wall", "Player_Base", {"side": "left"}, behavior="Platform")], [
+        a("set-vector-y", "Player_Base", {"vector-y": "-700"}, behavior="Platform"),
+        a("set-vector-x", "Player_Base", {"vector-x": "320"}, behavior="Platform"),
+    ]),
+    block([key_pressed(87), c("is-on-floor", "Player_Base", behavior="Platform", inverted=True),
+           c("is-by-wall", "Player_Base", {"side": "left"}, behavior="Platform")], [
+        a("set-vector-y", "Player_Base", {"vector-y": "-700"}, behavior="Platform"),
+        a("set-vector-x", "Player_Base", {"vector-x": "320"}, behavior="Platform"),
+    ]),
+    block([key_pressed(32), c("is-on-floor", "Player_Base", behavior="Platform", inverted=True),
+           c("is-by-wall", "Player_Base", {"side": "right"}, behavior="Platform")], [
+        a("set-vector-y", "Player_Base", {"vector-y": "-700"}, behavior="Platform"),
+        a("set-vector-x", "Player_Base", {"vector-x": "-320"}, behavior="Platform"),
+    ]),
+    block([key_pressed(38), c("is-on-floor", "Player_Base", behavior="Platform", inverted=True),
+           c("is-by-wall", "Player_Base", {"side": "right"}, behavior="Platform")], [
+        a("set-vector-y", "Player_Base", {"vector-y": "-700"}, behavior="Platform"),
+        a("set-vector-x", "Player_Base", {"vector-x": "-320"}, behavior="Platform"),
+    ]),
+    block([key_pressed(87), c("is-on-floor", "Player_Base", behavior="Platform", inverted=True),
+           c("is-by-wall", "Player_Base", {"side": "right"}, behavior="Platform")], [
+        a("set-vector-y", "Player_Base", {"vector-y": "-700"}, behavior="Platform"),
+        a("set-vector-x", "Player_Base", {"vector-x": "-320"}, behavior="Platform"),
+    ]),
     block([key_pressed(37), key_pressed(65)], [
         a("set-animation", "Clown", {"animation": '"Walk_Left"', "from": "beginning"})
     ], is_or=True),
@@ -655,7 +698,7 @@ events.append(group("Атака", "Маленький бросает нос, б�
             "object-to-create": "HitBox", "layer": '"Scene"',
             "x": "Player_Base.X + dir * 40", "y": "Player_Base.Y - 30",
             "create-hierarchy": False, "template-name": '""'}),
-        a("start-timer", "HitBox", {"duration": "0.12", "type": "regular", "tag": '"hit"'}, behavior="Timer"),
+        a("start-timer", "HitBox", {"duration": "0.12", "type": "once", "tag": '"hit"'}, behavior="Timer"),
     ]),
 ]))
 
@@ -789,7 +832,7 @@ events.append(group("Враги", "Ближний бой видит игрока
     block([c("every-tick"), c("has-los-to-object", "Enemy", {"object": "Player_Base", "image-point": "0"}, behavior="LOS"),
            dist_lt("Enemy", "Player_Base", 80),
            c("is-timer-running", "Enemy", {"tag": '"atk"'}, behavior="Timer", inverted=True)], [
-        a("start-timer", "Enemy", {"duration": "0.35", "type": "regular", "tag": '"atk"'}, behavior="Timer"),
+        a("start-timer", "Enemy", {"duration": "0.35", "type": "once", "tag": '"atk"'}, behavior="Timer"),
     ]),
     block([c("on-timer", "Enemy", {"tag": '"atk"'}, behavior="Timer"), dist_lt("Enemy", "Player_Base", 95)], [
         call("HurtPlayer"),
@@ -872,11 +915,21 @@ events.append(group("Пауза", "Esc останавливает игру и п
 
 def click_obj(name):
     return c("on-object-clicked", "Mouse", {
-        "mouse-button": "left", "click-type": "click", "object-clicked": name})
+        "mouse-button": "left", "click-type": "clicked", "object-clicked": name})
 
 events.append(group("Меню", "Главное меню: новая игра и продолжение.", [
     block([c("on-start-of-layout"), layout_is("Menu")], [
         set_var("targetLayout", '"Level 1"'),
+        a("check-item-exists", "LocalStorage", {"key": '"save"'}),
+    ]),
+    block([c("on-item-exists", "LocalStorage", {"key": '"save"'})], [
+        a("set-text", "Menu_Continue", {"text": '"ПРОДОЛЖИТЬ"'}),
+    ]),
+    block([c("on-item-missing", "LocalStorage", {"key": '"save"'})], [
+        a("set-text", "Menu_Continue", {"text": '"ПРОДОЛЖИТЬ (нет сохранения)"'}),
+    ]),
+    block([click_obj("Menu_Settings")], [
+        a("go-to-layout", "System", {"layout": "Settings"}),
     ]),
     block([click_obj("Menu_New")], [
         set_var("coins", "0"), set_var("upg_hp", "0"), set_var("upg_spd", "0"), set_var("upg_dmg", "0"),
@@ -947,7 +1000,16 @@ events.append(group("Магазин", "Улучшения за шестерён�
 ]))
 
 events.append(group("Победа", "Финальный экран.", [
+    block([c("on-start-of-layout"), layout_is("Win")], [
+        a("remove-item", "LocalStorage", {"key": '"save"'}),
+    ]),
     block([click_obj("Win_Menu")], [
+        a("go-to-layout", "System", {"layout": "Menu"}),
+    ]),
+]))
+
+events.append(group("Настройки", "Экран с раскладкой управления.", [
+    block([click_obj("Settings_Back")], [
         a("go-to-layout", "System", {"layout": "Menu"}),
     ]),
 ]))
@@ -977,7 +1039,7 @@ project = {
     "uniqueId": "nc7circus1840",
     "objectTypes": {"items": list(objects.keys()), "subfolders": []},
     "autosaveData": None, "containers": [], "families": {"items": [], "subfolders": []},
-    "layouts": {"items": ["Menu", "Diary", "Level 1", "Level 2", "Level 3", "Shop", "Win"], "subfolders": []},
+    "layouts": {"items": ["Menu", "Diary", "Level 1", "Level 2", "Level 3", "Shop", "Win", "Settings"], "subfolders": []},
     "eventSheets": {"items": ["Game"], "subfolders": []},
     "rootFileFolders": {
         "script": {"items": [], "subfolders": []}, "sound": {"items": [], "subfolders": []},

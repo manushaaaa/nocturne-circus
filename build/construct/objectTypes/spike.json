@@ -1,0 +1,37 @@
+{
+  "name": "Spike",
+  "plugin-id": "Sprite",
+  "sid": 860839241090657,
+  "isGlobal": false,
+  "instanceVariables": [],
+  "behaviorTypes": [],
+  "effectTypes": [],
+  "animations": {
+    "items": [
+      {
+        "frames": [
+          {
+            "width": 48,
+            "height": 24,
+            "originX": 0.5,
+            "originY": 1,
+            "originalSource": "",
+            "exportFormat": "png",
+            "exportQuality": 0.8,
+            "imageSpriteId": 402,
+            "useCollisionPoly": true,
+            "duration": 1
+          }
+        ],
+        "sid": 840763470908659,
+        "name": "Default",
+        "isLooping": false,
+        "isPingPong": false,
+        "repeatCount": 1,
+        "repeatTo": 0,
+        "speed": 5
+      }
+    ],
+    "subfolders": []
+  }
+}

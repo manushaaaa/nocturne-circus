@@ -1,0 +1,84 @@
+{
+  "name": "Enemy",
+  "plugin-id": "Sprite",
+  "sid": 714260582762141,
+  "isGlobal": false,
+  "instanceVariables": [
+    {
+      "name": "hp",
+      "type": "number",
+      "desc": "Здоровье врага",
+      "sid": 299231050178863
+    }
+  ],
+  "behaviorTypes": [
+    {
+      "behaviorId": "Sin",
+      "name": "Sine",
+      "sid": 445830564388462
+    },
+    {
+      "behaviorId": "Timer",
+      "name": "Timer",
+      "sid": 323994706057783
+    },
+    {
+      "behaviorId": "LOS",
+      "name": "LOS",
+      "sid": 269823129614049
+    }
+  ],
+  "effectTypes": [],
+  "animations": {
+    "items": [
+      {
+        "frames": [
+          {
+            "width": 1086,
+            "height": 1448,
+            "originX": 0.5,
+            "originY": 1,
+            "originalSource": "",
+            "exportFormat": "png",
+            "exportQuality": 0.8,
+            "imageSpriteId": 200,
+            "useCollisionPoly": true,
+            "duration": 1
+          },
+          {
+            "width": 1086,
+            "height": 1448,
+            "originX": 0.5,
+            "originY": 1,
+            "originalSource": "",
+            "exportFormat": "png",
+            "exportQuality": 0.8,
+            "imageSpriteId": 201,
+            "useCollisionPoly": true,
+            "duration": 1
+          },
+          {
+            "width": 1086,
+            "height": 1448,
+            "originX": 0.5,
+            "originY": 1,
+            "originalSource": "",
+            "exportFormat": "png",
+            "exportQuality": 0.8,
+            "imageSpriteId": 202,
+            "useCollisionPoly": true,
+            "duration": 1
+          }
+        ],
+        "sid": 447583566680564,
+        "name": "Variants",
+        "isLooping": false,
+        "isPingPong": false,
+        "repeatCount": 1,
+        "repeatTo": 0,
+        "speed": 5
+      }
+    ],
+    "subfolders": []
+  }
+}

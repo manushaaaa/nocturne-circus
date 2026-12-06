@@ -1,0 +1,79 @@
+{
+  "name": "Shooter",
+  "plugin-id": "Sprite",
+  "sid": 329501418356537,
+  "isGlobal": false,
+  "instanceVariables": [
+    {
+      "name": "hp",
+      "type": "number",
+      "desc": "Здоровье стрелка",
+      "sid": 667666399627715
+    }
+  ],
+  "behaviorTypes": [
+    {
+      "behaviorId": "LOS",
+      "name": "LOS",
+      "sid": 467019431224197
+    },
+    {
+      "behaviorId": "Timer",
+      "name": "Timer",
+      "sid": 849172190208112
+    }
+  ],
+  "effectTypes": [],
+  "animations": {
+    "items": [
+      {
+        "frames": [
+          {
+            "width": 1086,
+            "height": 1448,
+            "originX": 0.5,
+            "originY": 1,
+            "originalSource": "",
+            "exportFormat": "png",
+            "exportQuality": 0.8,
+            "imageSpriteId": 210,
+            "useCollisionPoly": true,
+            "duration": 1
+          },
+          {
+            "width": 1086,
+            "height": 1448,
+            "originX": 0.5,
+            "originY": 1,
+            "originalSource": "",
+            "exportFormat": "png",
+            "exportQuality": 0.8,
+            "imageSpriteId": 211,
+            "useCollisionPoly": true,
+            "duration": 1
+          },
+          {
+            "width": 1086,
+            "height": 1448,
+            "originX": 0.5,
+            "originY": 1,
+            "originalSource": "",
+            "exportFormat": "png",
+            "exportQuality": 0.8,
+            "imageSpriteId": 212,
+            "useCollisionPoly": true,
+            "duration": 1
+          }
+        ],
+        "sid": 202083598064727,
+        "name": "Variants",
+        "isLooping": false,
+        "isPingPong": false,
+        "repeatCount": 1,
+        "repeatTo": 0,
+        "speed": 5
+      }
+    ],
+    "subfolders": []
+  }
+}

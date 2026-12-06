@@ -1,0 +1,353 @@
+{
+  "name": "Menu",
+  "layers": [
+    {
+      "name": "Scene",
+      "overriden": 0,
+      "instances": [
+        {
+          "type": "Background",
+          "properties": {
+            "initially-visible": true,
+            "initial-animation": "Default",
+            "initial-frame": 0,
+            "enable-collisions": true,
+            "live-preview": false
+          },
+          "uid": 75,
+          "instanceVariables": {},
+          "behaviors": {},
+          "world": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "originX": 0,
+            "originY": 0,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        }
+      ],
+      "sid": 295820266392915,
+      "effectTypes": [],
+      "isInitiallyVisible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "backgroundColor": [
+        0.02,
+        0.01,
+        0.06,
+        1
+      ],
+      "isTransparent": true,
+      "parallaxX": 1.0,
+      "parallaxY": 1.0,
+      "scaleRate": 1,
+      "forceOwnTexture": false,
+      "useRenderCells": false,
+      "blendMode": "normal",
+      "global": false,
+      "zElevation": 0
+    },
+    {
+      "name": "UI",
+      "overriden": 0,
+      "instances": [
+        {
+          "type": "Menu_Title",
+          "properties": {
+            "text": "NOCTURNE CIRCUS",
+            "enable-bbcode": false,
+            "font": "Arial",
+            "size": 54,
+            "line-height": 0,
+            "bold": true,
+            "italic": false,
+            "color": [
+              1,
+              0.86,
+              0.62,
+              1
+            ],
+            "horizontal-alignment": "left",
+            "vertical-alignment": "top",
+            "wrapping": "word",
+            "initially-visible": true,
+            "origin": "top-left"
+          },
+          "uid": 76,
+          "instanceVariables": {},
+          "behaviors": {},
+          "world": {
+            "x": 140,
+            "y": 150,
+            "width": 1000,
+            "height": 90,
+            "originX": 0,
+            "originY": 0,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        },
+        {
+          "type": "Menu_Sub",
+          "properties": {
+            "text": "последний клоун ночного цирка",
+            "enable-bbcode": false,
+            "font": "Arial",
+            "size": 18,
+            "line-height": 0,
+            "bold": false,
+            "italic": false,
+            "color": [
+              1,
+              0.86,
+              0.62,
+              1
+            ],
+            "horizontal-alignment": "left",
+            "vertical-alignment": "top",
+            "wrapping": "word",
+            "initially-visible": true,
+            "origin": "top-left"
+          },
+          "uid": 77,
+          "instanceVariables": {},
+          "behaviors": {},
+          "world": {
+            "x": 145,
+            "y": 245,
+            "width": 700,
+            "height": 30,
+            "originX": 0,
+            "originY": 0,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        },
+        {
+          "type": "Menu_New",
+          "properties": {
+            "text": "НОВАЯ ИГРА",
+            "enable-bbcode": false,
+            "font": "Arial",
+            "size": 22,
+            "line-height": 0,
+            "bold": false,
+            "italic": false,
+            "color": [
+              1,
+              0.86,
+              0.62,
+              1
+            ],
+            "horizontal-alignment": "center",
+            "vertical-alignment": "top",
+            "wrapping": "word",
+            "initially-visible": true,
+            "origin": "top-left"
+          },
+          "uid": 78,
+          "instanceVariables": {},
+          "behaviors": {},
+          "world": {
+            "x": 460,
+            "y": 340,
+            "width": 360,
+            "height": 46,
+            "originX": 0,
+            "originY": 0,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        },
+        {
+          "type": "Menu_Continue",
+          "properties": {
+            "text": "ПРОДОЛЖИТЬ",
+            "enable-bbcode": false,
+            "font": "Arial",
+            "size": 22,
+            "line-height": 0,
+            "bold": false,
+            "italic": false,
+            "color": [
+              1,
+              0.86,
+              0.62,
+              1
+            ],
+            "horizontal-alignment": "center",
+            "vertical-alignment": "top",
+            "wrapping": "word",
+            "initially-visible": true,
+            "origin": "top-left"
+          },
+          "uid": 79,
+          "instanceVariables": {},
+          "behaviors": {},
+          "world": {
+            "x": 460,
+            "y": 400,
+            "width": 360,
+            "height": 46,
+            "originX": 0,
+            "originY": 0,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        },
+        {
+          "type": "Menu_Settings",
+          "properties": {
+            "text": "НАСТРОЙКИ",
+            "enable-bbcode": false,
+            "font": "Arial",
+            "size": 22,
+            "line-height": 0,
+            "bold": false,
+            "italic": false,
+            "color": [
+              1,
+              0.86,
+              0.62,
+              1
+            ],
+            "horizontal-alignment": "center",
+            "vertical-alignment": "top",
+            "wrapping": "word",
+            "initially-visible": true,
+            "origin": "top-left"
+          },
+          "uid": 80,
+          "instanceVariables": {},
+          "behaviors": {},
+          "world": {
+            "x": 460,
+            "y": 460,
+            "width": 360,
+            "height": 46,
+            "originX": 0,
+            "originY": 0,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        },
+        {
+          "type": "Menu_Hint",
+          "properties": {
+            "text": "A/D — идти · ПРОБЕЛ — прыжок · SHIFT — форма · J — удар",
+            "enable-bbcode": false,
+            "font": "Arial",
+            "size": 13,
+            "line-height": 0,
+            "bold": false,
+            "italic": false,
+            "color": [
+              1,
+              0.86,
+              0.62,
+              1
+            ],
+            "horizontal-alignment": "left",
+            "vertical-alignment": "top",
+            "wrapping": "word",
+            "initially-visible": true,
+            "origin": "top-left"
+          },
+          "uid": 81,
+          "instanceVariables": {},
+          "behaviors": {},
+          "world": {
+            "x": 140,
+            "y": 640,
+            "width": 1000,
+            "height": 24,
+            "originX": 0,
+            "originY": 0,
+            "color": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "angle": 0,
+            "zElevation": 0
+          }
+        }
+      ],
+      "sid": 398314045681622,
+      "effectTypes": [],
+      "isInitiallyVisible": true,
+      "color": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "backgroundColor": [
+        0.02,
+        0.01,
+        0.06,
+        1
+      ],
+      "isTransparent": true,
+      "parallaxX": 0,
+      "parallaxY": 0,
+      "scaleRate": 1,
+      "forceOwnTexture": false,
+      "useRenderCells": false,
+      "blendMode": "normal",
+      "global": false,
+      "zElevation": 0
+    }
+  ],
+  "sid": 753623684677097,
+  "nonworld-instances": [],
+  "effectTypes": [],
+  "width": 1280,
+  "height": 720,
+  "unboundedScrolling": false,
+  "eventSheet": "Game"
+}

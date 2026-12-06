@@ -1,0 +1,3940 @@
+{
+  "name": "Game",
+  "events": [
+    {
+      "eventType": "variable",
+      "name": "form",
+      "type": "number",
+      "initialValue": "0",
+      "comment": "0 — маленький, 1 — большой",
+      "isStatic": true,
+      "isConstant": false,
+      "sid": 136462524641830
+    },
+    {
+      "eventType": "variable",
+      "name": "hp",
+      "type": "number",
+      "initialValue": "3",
+      "comment": "Текущие сердца",
+      "isStatic": true,
+      "isConstant": false,
+      "sid": 674674469587149
+    },
+    {
+      "eventType": "variable",
+      "name": "maxhp",
+      "type": "number",
+      "initialValue": "3",
+      "comment": "Максимум сердец",
+      "isStatic": true,
+      "isConstant": false,
+      "sid": 171599810601842
+    },
+    {
+      "eventType": "variable",
+      "name": "gears",
+      "type": "number",
+      "initialValue": "0",
+      "comment": "Собрано шестерёнок на уровне",
+      "isStatic": true,
+      "isConstant": false,
+      "sid": 115055602585304
+    },
+    {
+      "eventType": "variable",
+      "name": "coins",
+      "type": "number",
+      "initialValue": "0",
+      "comment": "Всего шестерёнок за игру",
+      "isStatic": true,
+      "isConstant": false,
+      "sid": 474473883867092
+    },
+    {
+      "eventType": "variable",
+      "name": "upg_hp",
+      "type": "number",
+      "initialValue": "0",
+      "comment": "Улучшение здоровья",
+      "isStatic": true,
+      "isConstant": false,
+      "sid": 764252133328696
+    },
+    {
+      "eventType": "variable",
+      "name": "upg_spd",
+      "type": "number",
+      "initialValue": "0",
+      "comment": "Улучшение скорости",
+      "isStatic": true,
+      "isConstant": false,
+      "sid": 820938135839243
+    },
+    {
+      "eventType": "variable",
+      "name": "upg_dmg",
+      "type": "number",
+      "initialValue": "0",
+      "comment": "Улучшение урона",
+      "isStatic": true,
+      "isConstant": false,
+      "sid": 171227928074264
+    },
+    {
+      "eventType": "variable",
+      "name": "dir",
+      "type": "number",
+      "initialValue": "1",
+      "comment": "Куда смотрит клоун",
+      "isStatic": true,
+      "isConstant": false,
+      "sid": 199489847866682
+    },
+    {
+      "eventType": "variable",
+      "name": "baseSpeed",
+      "type": "number",
+      "initialValue": "300",
+      "comment": "Базовая скорость формы",
+      "isStatic": true,
+      "isConstant": false,
+      "sid": 466387800588520
+    },
+    {
+      "eventType": "variable",
+      "name": "paused",
+      "type": "number",
+      "initialValue": "0",
+      "comment": "Пауза",
+      "isStatic": true,
+      "isConstant": false,
+      "sid": 146817487538101
+    },
+    {
+      "eventType": "variable",
+      "name": "targetLayout",
+      "type": "string",
+      "initialValue": "Level 1",
+      "comment": "Куда идти после дневника/магазина",
+      "isStatic": true,
+      "isConstant": false,
+      "sid": 105215515031942
+    },
+    {
+      "eventType": "group",
+      "disabled": false,
+      "title": "Старт уровня",
+      "description": "Сброс формы, здоровья и HUD при входе в сцену.",
+      "isActiveOnStart": true,
+      "children": [
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-start-of-layout",
+              "objectClass": "System",
+              "sid": 639900597394492
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 671053851137254,
+              "parameters": {
+                "variable": "gears",
+                "value": "0"
+              }
+            },
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 109917049159108,
+              "parameters": {
+                "variable": "form",
+                "value": "0"
+              }
+            },
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 166677106613458,
+              "parameters": {
+                "variable": "dir",
+                "value": "1"
+              }
+            },
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 242090533041745,
+              "parameters": {
+                "variable": "baseSpeed",
+                "value": "300 * (1 + upg_spd * 0.1)"
+              }
+            },
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 891854463759603,
+              "parameters": {
+                "variable": "maxhp",
+                "value": "3 + upg_hp"
+              }
+            },
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 209334178649238,
+              "parameters": {
+                "variable": "hp",
+                "value": "maxhp"
+              }
+            },
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 705816641429891,
+              "parameters": {
+                "variable": "paused",
+                "value": "0"
+              }
+            },
+            {
+              "id": "set-time-scale",
+              "objectClass": "System",
+              "sid": 790551970874360,
+              "parameters": {
+                "time-scale": "1"
+              }
+            },
+            {
+              "id": "set-visible",
+              "objectClass": "Pause_Text",
+              "sid": 294977976223007,
+              "parameters": {
+                "visibility": "invisible"
+              }
+            },
+            {
+              "id": "set-size",
+              "objectClass": "Player_Base",
+              "sid": 417979455177862,
+              "parameters": {
+                "width": "27",
+                "height": "42"
+              }
+            },
+            {
+              "id": "set-size",
+              "objectClass": "Clown",
+              "sid": 199010223895048,
+              "parameters": {
+                "width": "118",
+                "height": "158"
+              }
+            },
+            {
+              "id": "set-max-speed",
+              "objectClass": "Player_Base",
+              "sid": 676116369839959,
+              "behaviorType": "Platform",
+              "parameters": {
+                "max-speed": "300 * (1 + upg_spd * 0.1)"
+              }
+            },
+            {
+              "id": "set-jump-strength",
+              "objectClass": "Player_Base",
+              "sid": 536830421775874,
+              "behaviorType": "Platform",
+              "parameters": {
+                "jump-strength": "760"
+              }
+            },
+            {
+              "id": "set-double-jump",
+              "objectClass": "Player_Base",
+              "sid": 287515296837278,
+              "behaviorType": "Platform",
+              "parameters": {
+                "state": "enabled"
+              }
+            },
+            {
+              "id": "set-text",
+              "objectClass": "HUD_Gears",
+              "sid": 734869508608297,
+              "parameters": {
+                "text": "\"ШЕСТЕРЁНКИ: 0 / 5\""
+              }
+            },
+            {
+              "id": "set-text",
+              "objectClass": "HUD_HP",
+              "sid": 620868989259591,
+              "parameters": {
+                "text": "left(\"♥♥♥♥♥♥\", max(hp, 0))"
+              }
+            },
+            {
+              "id": "set-text",
+              "objectClass": "HUD_Hint",
+              "sid": 335642424885866,
+              "parameters": {
+                "text": "\"A / D — идти · ПРОБЕЛ — прыжок · SHIFT — форма · J — удар\""
+              }
+            }
+          ],
+          "sid": 598883510405844
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-start-of-layout",
+              "objectClass": "System",
+              "sid": 653169656347922
+            },
+            {
+              "id": "compare-two-values",
+              "objectClass": "System",
+              "sid": 286702558493249,
+              "parameters": {
+                "first-value": "LayoutName",
+                "comparison": 0,
+                "second-value": "\"Level 3\""
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-instvar-value",
+              "objectClass": "Boss",
+              "sid": 840960892784367,
+              "parameters": {
+                "instance-variable": "hp",
+                "value": "52"
+              }
+            },
+            {
+              "id": "set-text",
+              "objectClass": "Boss_HP",
+              "sid": 283213723487880,
+              "parameters": {
+                "text": "\"ХРАНИТЕЛЬ ТИШИНЫ: 52\""
+              }
+            }
+          ],
+          "sid": 451375635067255
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-start-of-layout",
+              "objectClass": "System",
+              "sid": 663285437961377
+            },
+            {
+              "id": "compare-two-values",
+              "objectClass": "System",
+              "sid": 502903573430878,
+              "parameters": {
+                "first-value": "left(LayoutName, 5)",
+                "comparison": 0,
+                "second-value": "\"Level\""
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-item",
+              "objectClass": "LocalStorage",
+              "sid": 562881726250780,
+              "parameters": {
+                "key": "\"save\"",
+                "value": "LayoutName & \"|\" & hp & \"|\" & maxhp & \"|\" & form & \"|\" & coins & \"|\" & upg_hp & \"|\" & upg_spd & \"|\" & upg_dmg"
+              }
+            }
+          ],
+          "sid": 169420046509325
+        }
+      ],
+      "sid": 404512341352813
+    },
+    {
+      "eventType": "group",
+      "disabled": false,
+      "title": "Формы",
+      "description": "Shift: маленький Клёпа быстрый и прыгучий, большой — прочный, но не прыгает.",
+      "isActiveOnStart": true,
+      "children": [
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-key-pressed",
+              "objectClass": "Keyboard",
+              "sid": 422637336974117,
+              "parameters": {
+                "key": 16
+              }
+            },
+            {
+              "id": "compare-eventvar",
+              "objectClass": "System",
+              "sid": 662060971374493,
+              "parameters": {
+                "variable": "form",
+                "comparison": 0,
+                "value": "0"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 191785016795298,
+              "parameters": {
+                "variable": "form",
+                "value": "1"
+              }
+            },
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 575897628157252,
+              "parameters": {
+                "variable": "baseSpeed",
+                "value": "220 * (1 + upg_spd * 0.1)"
+              }
+            },
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 404226958612837,
+              "parameters": {
+                "variable": "maxhp",
+                "value": "6 + upg_hp"
+              }
+            },
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 563348275007087,
+              "parameters": {
+                "variable": "hp",
+                "value": "min(hp * 2, maxhp)"
+              }
+            },
+            {
+              "id": "set-size",
+              "objectClass": "Player_Base",
+              "sid": 600606877532100,
+              "parameters": {
+                "width": "39",
+                "height": "58"
+              }
+            },
+            {
+              "id": "set-position",
+              "objectClass": "Player_Base",
+              "sid": 549069243030932,
+              "parameters": {
+                "x": "Self.X",
+                "y": "Self.Y - 16"
+              }
+            },
+            {
+              "id": "set-size",
+              "objectClass": "Clown",
+              "sid": 424641593883459,
+              "parameters": {
+                "width": "150",
+                "height": "200"
+              }
+            },
+            {
+              "id": "set-max-speed",
+              "objectClass": "Player_Base",
+              "sid": 116351524640317,
+              "behaviorType": "Platform",
+              "parameters": {
+                "max-speed": "220 * (1 + upg_spd * 0.1)"
+              }
+            },
+            {
+              "id": "set-jump-strength",
+              "objectClass": "Player_Base",
+              "sid": 107873791974496,
+              "behaviorType": "Platform",
+              "parameters": {
+                "jump-strength": "0"
+              }
+            },
+            {
+              "id": "set-double-jump",
+              "objectClass": "Player_Base",
+              "sid": 291195525611834,
+              "behaviorType": "Platform",
+              "parameters": {
+                "state": "disabled"
+              }
+            },
+            {
+              "id": "set-text",
+              "objectClass": "HUD_HP",
+              "sid": 595182902921808,
+              "parameters": {
+                "text": "left(\"♥♥♥♥♥♥\", max(hp, 0))"
+              }
+            },
+            {
+              "id": "set-animation",
+              "objectClass": "Clown",
+              "sid": 734866145533188,
+              "parameters": {
+                "animation": "\"Walk_Down\"",
+                "from": "beginning"
+              }
+            }
+          ],
+          "sid": 766229421460001
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-key-pressed",
+              "objectClass": "Keyboard",
+              "sid": 533057467382883,
+              "parameters": {
+                "key": 16
+              }
+            },
+            {
+              "id": "compare-eventvar",
+              "objectClass": "System",
+              "sid": 361462172613753,
+              "parameters": {
+                "variable": "form",
+                "comparison": 1,
+                "value": "1"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 888341606381533,
+              "parameters": {
+                "variable": "form",
+                "value": "0"
+              }
+            },
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 223080605596521,
+              "parameters": {
+                "variable": "baseSpeed",
+                "value": "300 * (1 + upg_spd * 0.1)"
+              }
+            },
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 375633654949446,
+              "parameters": {
+                "variable": "maxhp",
+                "value": "3 + upg_hp"
+              }
+            },
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 168214383955950,
+              "parameters": {
+                "variable": "hp",
+                "value": "max(1, floor(hp / 2))"
+              }
+            },
+            {
+              "id": "set-size",
+              "objectClass": "Player_Base",
+              "sid": 861016922277933,
+              "parameters": {
+                "width": "27",
+                "height": "42"
+              }
+            },
+            {
+              "id": "set-position",
+              "objectClass": "Player_Base",
+              "sid": 248163905040801,
+              "parameters": {
+                "x": "Self.X",
+                "y": "Self.Y + 16"
+              }
+            },
+            {
+              "id": "set-size",
+              "objectClass": "Clown",
+              "sid": 343729530991681,
+              "parameters": {
+                "width": "118",
+                "height": "158"
+              }
+            },
+            {
+              "id": "set-max-speed",
+              "objectClass": "Player_Base",
+              "sid": 173014747155394,
+              "behaviorType": "Platform",
+              "parameters": {
+                "max-speed": "300 * (1 + upg_spd * 0.1)"
+              }
+            },
+            {
+              "id": "set-jump-strength",
+              "objectClass": "Player_Base",
+              "sid": 476745722632097,
+              "behaviorType": "Platform",
+              "parameters": {
+                "jump-strength": "760"
+              }
+            },
+            {
+              "id": "set-double-jump",
+              "objectClass": "Player_Base",
+              "sid": 492858395500228,
+              "behaviorType": "Platform",
+              "parameters": {
+                "state": "enabled"
+              }
+            },
+            {
+              "id": "set-text",
+              "objectClass": "HUD_HP",
+              "sid": 466880135610153,
+              "parameters": {
+                "text": "left(\"♥♥♥♥♥♥\", max(hp, 0))"
+              }
+            },
+            {
+              "id": "set-animation",
+              "objectClass": "Clown",
+              "sid": 600852546858289,
+              "parameters": {
+                "animation": "\"Walk_Down\"",
+                "from": "beginning"
+              }
+            }
+          ],
+          "sid": 653964784776333
+        }
+      ],
+      "sid": 535750354452833
+    },
+    {
+      "eventType": "group",
+      "disabled": false,
+      "title": "Управление",
+      "description": "Стрелки или WASD. Прыжок — пробел, вверх или W. J — удар.",
+      "isActiveOnStart": true,
+      "children": [
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "key-is-down",
+              "objectClass": "Keyboard",
+              "sid": 818425448486500,
+              "parameters": {
+                "key": 37
+              }
+            },
+            {
+              "id": "key-is-down",
+              "objectClass": "Keyboard",
+              "sid": 314560443938778,
+              "parameters": {
+                "key": 65
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 645459754730496,
+              "parameters": {
+                "variable": "dir",
+                "value": "-1"
+              }
+            },
+            {
+              "id": "simulate-control",
+              "objectClass": "Player_Base",
+              "sid": 395346313026087,
+              "behaviorType": "Platform",
+              "parameters": {
+                "control": "left"
+              }
+            }
+          ],
+          "sid": 186713584444953,
+          "isOrBlock": true
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "key-is-down",
+              "objectClass": "Keyboard",
+              "sid": 368139029071320,
+              "parameters": {
+                "key": 39
+              }
+            },
+            {
+              "id": "key-is-down",
+              "objectClass": "Keyboard",
+              "sid": 695538563530802,
+              "parameters": {
+                "key": 68
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 204905777369804,
+              "parameters": {
+                "variable": "dir",
+                "value": "1"
+              }
+            },
+            {
+              "id": "simulate-control",
+              "objectClass": "Player_Base",
+              "sid": 616487092304725,
+              "behaviorType": "Platform",
+              "parameters": {
+                "control": "right"
+              }
+            }
+          ],
+          "sid": 813426476717456,
+          "isOrBlock": true
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-key-pressed",
+              "objectClass": "Keyboard",
+              "sid": 798600601423722,
+              "parameters": {
+                "key": 32
+              }
+            },
+            {
+              "id": "on-key-pressed",
+              "objectClass": "Keyboard",
+              "sid": 175034945235467,
+              "parameters": {
+                "key": 38
+              }
+            },
+            {
+              "id": "on-key-pressed",
+              "objectClass": "Keyboard",
+              "sid": 475422875848519,
+              "parameters": {
+                "key": 87
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "simulate-control",
+              "objectClass": "Player_Base",
+              "sid": 665435008004407,
+              "behaviorType": "Platform",
+              "parameters": {
+                "control": "jump"
+              }
+            }
+          ],
+          "sid": 495589499105424,
+          "isOrBlock": true
+        },
+        {
+          "eventType": "comment",
+          "text": "Отталкивание от стены: маленький Клёпа может прыгнуть от неё в воздухе."
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-key-pressed",
+              "objectClass": "Keyboard",
+              "sid": 690341252104062,
+              "parameters": {
+                "key": 32
+              }
+            },
+            {
+              "id": "is-on-floor",
+              "objectClass": "Player_Base",
+              "sid": 678899584121724,
+              "behaviorType": "Platform",
+              "isInverted": true
+            },
+            {
+              "id": "is-by-wall",
+              "objectClass": "Player_Base",
+              "sid": 710727197226240,
+              "behaviorType": "Platform",
+              "parameters": {
+                "side": "left"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-vector-y",
+              "objectClass": "Player_Base",
+              "sid": 847354331366412,
+              "behaviorType": "Platform",
+              "parameters": {
+                "vector-y": "-700"
+              }
+            },
+            {
+              "id": "set-vector-x",
+              "objectClass": "Player_Base",
+              "sid": 895053738546399,
+              "behaviorType": "Platform",
+              "parameters": {
+                "vector-x": "320"
+              }
+            }
+          ],
+          "sid": 845782267901499
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-key-pressed",
+              "objectClass": "Keyboard",
+              "sid": 394157343036546,
+              "parameters": {
+                "key": 38
+              }
+            },
+            {
+              "id": "is-on-floor",
+              "objectClass": "Player_Base",
+              "sid": 332605802429171,
+              "behaviorType": "Platform",
+              "isInverted": true
+            },
+            {
+              "id": "is-by-wall",
+              "objectClass": "Player_Base",
+              "sid": 532355607540905,
+              "behaviorType": "Platform",
+              "parameters": {
+                "side": "left"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-vector-y",
+              "objectClass": "Player_Base",
+              "sid": 764410281851362,
+              "behaviorType": "Platform",
+              "parameters": {
+                "vector-y": "-700"
+              }
+            },
+            {
+              "id": "set-vector-x",
+              "objectClass": "Player_Base",
+              "sid": 625976783206507,
+              "behaviorType": "Platform",
+              "parameters": {
+                "vector-x": "320"
+              }
+            }
+          ],
+          "sid": 563798147219067
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-key-pressed",
+              "objectClass": "Keyboard",
+              "sid": 767870876628215,
+              "parameters": {
+                "key": 87
+              }
+            },
+            {
+              "id": "is-on-floor",
+              "objectClass": "Player_Base",
+              "sid": 477111191541359,
+              "behaviorType": "Platform",
+              "isInverted": true
+            },
+            {
+              "id": "is-by-wall",
+              "objectClass": "Player_Base",
+              "sid": 143429824332441,
+              "behaviorType": "Platform",
+              "parameters": {
+                "side": "left"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-vector-y",
+              "objectClass": "Player_Base",
+              "sid": 450216906606091,
+              "behaviorType": "Platform",
+              "parameters": {
+                "vector-y": "-700"
+              }
+            },
+            {
+              "id": "set-vector-x",
+              "objectClass": "Player_Base",
+              "sid": 553178546413619,
+              "behaviorType": "Platform",
+              "parameters": {
+                "vector-x": "320"
+              }
+            }
+          ],
+          "sid": 527458647601657
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-key-pressed",
+              "objectClass": "Keyboard",
+              "sid": 773398094437833,
+              "parameters": {
+                "key": 32
+              }
+            },
+            {
+              "id": "is-on-floor",
+              "objectClass": "Player_Base",
+              "sid": 780823568439843,
+              "behaviorType": "Platform",
+              "isInverted": true
+            },
+            {
+              "id": "is-by-wall",
+              "objectClass": "Player_Base",
+              "sid": 809993797160475,
+              "behaviorType": "Platform",
+              "parameters": {
+                "side": "right"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-vector-y",
+              "objectClass": "Player_Base",
+              "sid": 120928456951522,
+              "behaviorType": "Platform",
+              "parameters": {
+                "vector-y": "-700"
+              }
+            },
+            {
+              "id": "set-vector-x",
+              "objectClass": "Player_Base",
+              "sid": 186078521575126,
+              "behaviorType": "Platform",
+              "parameters": {
+                "vector-x": "-320"
+              }
+            }
+          ],
+          "sid": 769591354443455
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-key-pressed",
+              "objectClass": "Keyboard",
+              "sid": 539156632272168,
+              "parameters": {
+                "key": 38
+              }
+            },
+            {
+              "id": "is-on-floor",
+              "objectClass": "Player_Base",
+              "sid": 832840139573591,
+              "behaviorType": "Platform",
+              "isInverted": true
+            },
+            {
+              "id": "is-by-wall",
+              "objectClass": "Player_Base",
+              "sid": 211431025441854,
+              "behaviorType": "Platform",
+              "parameters": {
+                "side": "right"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-vector-y",
+              "objectClass": "Player_Base",
+              "sid": 412127142625466,
+              "behaviorType": "Platform",
+              "parameters": {
+                "vector-y": "-700"
+              }
+            },
+            {
+              "id": "set-vector-x",
+              "objectClass": "Player_Base",
+              "sid": 369836004661076,
+              "behaviorType": "Platform",
+              "parameters": {
+                "vector-x": "-320"
+              }
+            }
+          ],
+          "sid": 733988421783906
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-key-pressed",
+              "objectClass": "Keyboard",
+              "sid": 390110271132938,
+              "parameters": {
+                "key": 87
+              }
+            },
+            {
+              "id": "is-on-floor",
+              "objectClass": "Player_Base",
+              "sid": 784904830934951,
+              "behaviorType": "Platform",
+              "isInverted": true
+            },
+            {
+              "id": "is-by-wall",
+              "objectClass": "Player_Base",
+              "sid": 234248294543612,
+              "behaviorType": "Platform",
+              "parameters": {
+                "side": "right"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-vector-y",
+              "objectClass": "Player_Base",
+              "sid": 237806776168081,
+              "behaviorType": "Platform",
+              "parameters": {
+                "vector-y": "-700"
+              }
+            },
+            {
+              "id": "set-vector-x",
+              "objectClass": "Player_Base",
+              "sid": 215969042187716,
+              "behaviorType": "Platform",
+              "parameters": {
+                "vector-x": "-320"
+              }
+            }
+          ],
+          "sid": 280354927089895
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-key-pressed",
+              "objectClass": "Keyboard",
+              "sid": 194735963244920,
+              "parameters": {
+                "key": 37
+              }
+            },
+            {
+              "id": "on-key-pressed",
+              "objectClass": "Keyboard",
+              "sid": 254196324524296,
+              "parameters": {
+                "key": 65
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-animation",
+              "objectClass": "Clown",
+              "sid": 278387803048571,
+              "parameters": {
+                "animation": "\"Walk_Left\"",
+                "from": "beginning"
+              }
+            }
+          ],
+          "sid": 297953177265550,
+          "isOrBlock": true
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-key-pressed",
+              "objectClass": "Keyboard",
+              "sid": 734011098329359,
+              "parameters": {
+                "key": 39
+              }
+            },
+            {
+              "id": "on-key-pressed",
+              "objectClass": "Keyboard",
+              "sid": 143568285360507,
+              "parameters": {
+                "key": 68
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-animation",
+              "objectClass": "Clown",
+              "sid": 448229270643730,
+              "parameters": {
+                "animation": "\"Walk_Right\"",
+                "from": "beginning"
+              }
+            }
+          ],
+          "sid": 468462253286587,
+          "isOrBlock": true
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-jump",
+              "objectClass": "Player_Base",
+              "sid": 266571255739930,
+              "behaviorType": "Platform"
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-animation",
+              "objectClass": "Clown",
+              "sid": 249445617500704,
+              "parameters": {
+                "animation": "\"Walk_Up\"",
+                "from": "beginning"
+              }
+            }
+          ],
+          "sid": 794281476943486
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-landed",
+              "objectClass": "Player_Base",
+              "sid": 165169384813698,
+              "behaviorType": "Platform"
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-animation",
+              "objectClass": "Clown",
+              "sid": 475132761779331,
+              "parameters": {
+                "animation": "\"Walk_Down\"",
+                "from": "beginning"
+              }
+            }
+          ],
+          "sid": 606175910264868
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "every-tick",
+              "objectClass": "System",
+              "sid": 185921168506138
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-position",
+              "objectClass": "Clown",
+              "sid": 156311962863181,
+              "parameters": {
+                "x": "Player_Base.X",
+                "y": "Player_Base.Y"
+              }
+            }
+          ],
+          "sid": 474984232662321
+        }
+      ],
+      "sid": 552068460601032
+    },
+    {
+      "eventType": "group",
+      "disabled": false,
+      "title": "Атака",
+      "description": "Маленький бросает нос, большой бьёт пружиной вблизи.",
+      "isActiveOnStart": true,
+      "children": [
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-key-pressed",
+              "objectClass": "Keyboard",
+              "sid": 176474545066179,
+              "parameters": {
+                "key": 74
+              }
+            },
+            {
+              "id": "compare-eventvar",
+              "objectClass": "System",
+              "sid": 386315026909699,
+              "parameters": {
+                "variable": "form",
+                "comparison": 0,
+                "value": "0"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "create-object",
+              "objectClass": "System",
+              "sid": 785270995802493,
+              "parameters": {
+                "object-to-create": "Nose",
+                "layer": "\"Scene\"",
+                "x": "Player_Base.X + dir * 24",
+                "y": "Player_Base.Y - 25",
+                "create-hierarchy": false,
+                "template-name": "\"\""
+              }
+            },
+            {
+              "id": "set-angle-of-motion",
+              "objectClass": "Nose",
+              "sid": 771726797901065,
+              "behaviorType": "Bullet",
+              "parameters": {
+                "angle": "dir > 0 ? 0 : 180"
+              }
+            },
+            {
+              "id": "set-speed",
+              "objectClass": "Nose",
+              "sid": 559204523974964,
+              "behaviorType": "Bullet",
+              "parameters": {
+                "speed": "420"
+              }
+            }
+          ],
+          "sid": 702429400463817
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-key-pressed",
+              "objectClass": "Keyboard",
+              "sid": 782807493006851,
+              "parameters": {
+                "key": 74
+              }
+            },
+            {
+              "id": "compare-eventvar",
+              "objectClass": "System",
+              "sid": 730641708111215,
+              "parameters": {
+                "variable": "form",
+                "comparison": 1,
+                "value": "1"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "create-object",
+              "objectClass": "System",
+              "sid": 104914751501344,
+              "parameters": {
+                "object-to-create": "HitBox",
+                "layer": "\"Scene\"",
+                "x": "Player_Base.X + dir * 40",
+                "y": "Player_Base.Y - 30",
+                "create-hierarchy": false,
+                "template-name": "\"\""
+              }
+            },
+            {
+              "id": "start-timer",
+              "objectClass": "HitBox",
+              "sid": 370559770938566,
+              "behaviorType": "Timer",
+              "parameters": {
+                "duration": "0.12",
+                "type": "once",
+                "tag": "\"hit\""
+              }
+            }
+          ],
+          "sid": 250744001908188
+        }
+      ],
+      "sid": 225363269430468
+    },
+    {
+      "eventType": "group",
+      "disabled": false,
+      "title": "Снаряды",
+      "description": "Нос и чужие искры: попадания, смерть врагов, границы сцены.",
+      "isActiveOnStart": true,
+      "children": [
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-collision-with-another-object",
+              "objectClass": "Nose",
+              "sid": 397834122878965,
+              "parameters": {
+                "object": "Enemy"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-instvar-value",
+              "objectClass": "Enemy",
+              "sid": 774307761741454,
+              "parameters": {
+                "instance-variable": "hp",
+                "value": "Enemy.hp - (1 + upg_dmg)"
+              }
+            },
+            {
+              "id": "destroy",
+              "objectClass": "Nose",
+              "sid": 378072010006009
+            }
+          ],
+          "sid": 463247988831315,
+          "children": [
+            {
+              "eventType": "block",
+              "conditions": [
+                {
+                  "id": "compare-instance-variable",
+                  "objectClass": "Enemy",
+                  "sid": 543398599199093,
+                  "parameters": {
+                    "instance-variable": "hp",
+                    "comparison": 3,
+                    "value": "0"
+                  }
+                }
+              ],
+              "actions": [
+                {
+                  "id": "destroy",
+                  "objectClass": "Enemy",
+                  "sid": 121466600712155
+                },
+                {
+                  "id": "set-eventvar-value",
+                  "objectClass": "System",
+                  "sid": 163961613957609,
+                  "parameters": {
+                    "variable": "coins",
+                    "value": "coins + 1"
+                  }
+                }
+              ],
+              "sid": 286114239615498
+            }
+          ]
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-collision-with-another-object",
+              "objectClass": "Nose",
+              "sid": 530273072096264,
+              "parameters": {
+                "object": "Shooter"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-instvar-value",
+              "objectClass": "Shooter",
+              "sid": 854773508859631,
+              "parameters": {
+                "instance-variable": "hp",
+                "value": "Shooter.hp - (1 + upg_dmg)"
+              }
+            },
+            {
+              "id": "destroy",
+              "objectClass": "Nose",
+              "sid": 829732966392823
+            }
+          ],
+          "sid": 705501742754617,
+          "children": [
+            {
+              "eventType": "block",
+              "conditions": [
+                {
+                  "id": "compare-instance-variable",
+                  "objectClass": "Shooter",
+                  "sid": 877429727649045,
+                  "parameters": {
+                    "instance-variable": "hp",
+                    "comparison": 3,
+                    "value": "0"
+                  }
+                }
+              ],
+              "actions": [
+                {
+                  "id": "destroy",
+                  "objectClass": "Shooter",
+                  "sid": 564104740079724
+                },
+                {
+                  "id": "set-eventvar-value",
+                  "objectClass": "System",
+                  "sid": 185520244762237,
+                  "parameters": {
+                    "variable": "coins",
+                    "value": "coins + 1"
+                  }
+                }
+              ],
+              "sid": 181824481652341
+            }
+          ]
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-collision-with-another-object",
+              "objectClass": "Nose",
+              "sid": 823187785265375,
+              "parameters": {
+                "object": "Boss"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-instvar-value",
+              "objectClass": "Boss",
+              "sid": 447509221121182,
+              "parameters": {
+                "instance-variable": "hp",
+                "value": "Boss.hp - (1 + upg_dmg)"
+              }
+            },
+            {
+              "id": "set-text",
+              "objectClass": "Boss_HP",
+              "sid": 384118033931694,
+              "parameters": {
+                "text": "\"ХРАНИТЕЛЬ ТИШИНЫ: \" & max(Boss.hp, 0)"
+              }
+            },
+            {
+              "id": "destroy",
+              "objectClass": "Nose",
+              "sid": 802736932023802
+            }
+          ],
+          "sid": 840450949096111,
+          "children": [
+            {
+              "eventType": "block",
+              "conditions": [
+                {
+                  "id": "compare-instance-variable",
+                  "objectClass": "Boss",
+                  "sid": 805126058535273,
+                  "parameters": {
+                    "instance-variable": "hp",
+                    "comparison": 3,
+                    "value": "0"
+                  }
+                }
+              ],
+              "actions": [
+                {
+                  "id": "destroy",
+                  "objectClass": "Boss",
+                  "sid": 529162987529969
+                },
+                {
+                  "id": "wait",
+                  "objectClass": "System",
+                  "sid": 429838542221972,
+                  "parameters": {
+                    "seconds": "1.5",
+                    "use-timescale": true
+                  }
+                },
+                {
+                  "id": "go-to-layout",
+                  "objectClass": "System",
+                  "sid": 560265315731382,
+                  "parameters": {
+                    "layout": "Win"
+                  }
+                }
+              ],
+              "sid": 768876630464750
+            }
+          ]
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-collision-with-another-object",
+              "objectClass": "Nose",
+              "sid": 269863238365853,
+              "parameters": {
+                "object": "Cage"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "destroy",
+              "objectClass": "Nose",
+              "sid": 576110201708538
+            }
+          ],
+          "sid": 216023109976171
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-collision-with-another-object",
+              "objectClass": "Nose",
+              "sid": 358257007036034,
+              "parameters": {
+                "object": "Crates"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "destroy",
+              "objectClass": "Nose",
+              "sid": 790139214456533
+            }
+          ],
+          "sid": 717907841929157
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-collision-with-another-object",
+              "objectClass": "Nose",
+              "sid": 182695644667458,
+              "parameters": {
+                "object": "Ground"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "destroy",
+              "objectClass": "Nose",
+              "sid": 839090111635398
+            }
+          ],
+          "sid": 582964078171520
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "compare-x",
+              "objectClass": "Nose",
+              "sid": 739203890307547,
+              "parameters": {
+                "comparison": 4,
+                "x-co-ordinate": "1330"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "destroy",
+              "objectClass": "Nose",
+              "sid": 378194625502959
+            }
+          ],
+          "sid": 496442768904418
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "compare-x",
+              "objectClass": "Nose",
+              "sid": 136100901553747,
+              "parameters": {
+                "comparison": 2,
+                "x-co-ordinate": "-50"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "destroy",
+              "objectClass": "Nose",
+              "sid": 155559501782767
+            }
+          ],
+          "sid": 371940438652720
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-collision-with-another-object",
+              "objectClass": "HitBox",
+              "sid": 454120253775346,
+              "parameters": {
+                "object": "Enemy"
+              }
+            },
+            {
+              "id": "compare-instance-variable",
+              "objectClass": "HitBox",
+              "sid": 800161270134351,
+              "parameters": {
+                "instance-variable": "hit",
+                "comparison": 0,
+                "value": "0"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-instvar-value",
+              "objectClass": "HitBox",
+              "sid": 211551776345095,
+              "parameters": {
+                "instance-variable": "hit",
+                "value": "1"
+              }
+            },
+            {
+              "id": "set-instvar-value",
+              "objectClass": "Enemy",
+              "sid": 389309962300000,
+              "parameters": {
+                "instance-variable": "hp",
+                "value": "Enemy.hp - (1 + upg_dmg)"
+              }
+            }
+          ],
+          "sid": 235282279969401,
+          "children": [
+            {
+              "eventType": "block",
+              "conditions": [
+                {
+                  "id": "compare-instance-variable",
+                  "objectClass": "Enemy",
+                  "sid": 709520692391551,
+                  "parameters": {
+                    "instance-variable": "hp",
+                    "comparison": 3,
+                    "value": "0"
+                  }
+                }
+              ],
+              "actions": [
+                {
+                  "id": "destroy",
+                  "objectClass": "Enemy",
+                  "sid": 789308321260494
+                },
+                {
+                  "id": "set-eventvar-value",
+                  "objectClass": "System",
+                  "sid": 739727116252076,
+                  "parameters": {
+                    "variable": "coins",
+                    "value": "coins + 1"
+                  }
+                }
+              ],
+              "sid": 711631269245586
+            }
+          ]
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-collision-with-another-object",
+              "objectClass": "HitBox",
+              "sid": 117511825601116,
+              "parameters": {
+                "object": "Shooter"
+              }
+            },
+            {
+              "id": "compare-instance-variable",
+              "objectClass": "HitBox",
+              "sid": 685284151494375,
+              "parameters": {
+                "instance-variable": "hit",
+                "comparison": 0,
+                "value": "0"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-instvar-value",
+              "objectClass": "HitBox",
+              "sid": 338991706270895,
+              "parameters": {
+                "instance-variable": "hit",
+                "value": "1"
+              }
+            },
+            {
+              "id": "set-instvar-value",
+              "objectClass": "Shooter",
+              "sid": 257630829859420,
+              "parameters": {
+                "instance-variable": "hp",
+                "value": "Shooter.hp - (1 + upg_dmg)"
+              }
+            }
+          ],
+          "sid": 276345635431426,
+          "children": [
+            {
+              "eventType": "block",
+              "conditions": [
+                {
+                  "id": "compare-instance-variable",
+                  "objectClass": "Shooter",
+                  "sid": 486170408183635,
+                  "parameters": {
+                    "instance-variable": "hp",
+                    "comparison": 3,
+                    "value": "0"
+                  }
+                }
+              ],
+              "actions": [
+                {
+                  "id": "destroy",
+                  "objectClass": "Shooter",
+                  "sid": 869806819514455
+                },
+                {
+                  "id": "set-eventvar-value",
+                  "objectClass": "System",
+                  "sid": 789188698560566,
+                  "parameters": {
+                    "variable": "coins",
+                    "value": "coins + 1"
+                  }
+                }
+              ],
+              "sid": 739523394186952
+            }
+          ]
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-collision-with-another-object",
+              "objectClass": "HitBox",
+              "sid": 652824326617169,
+              "parameters": {
+                "object": "Boss"
+              }
+            },
+            {
+              "id": "compare-instance-variable",
+              "objectClass": "HitBox",
+              "sid": 128707640296906,
+              "parameters": {
+                "instance-variable": "hit",
+                "comparison": 0,
+                "value": "0"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-instvar-value",
+              "objectClass": "HitBox",
+              "sid": 283559662277103,
+              "parameters": {
+                "instance-variable": "hit",
+                "value": "1"
+              }
+            },
+            {
+              "id": "set-instvar-value",
+              "objectClass": "Boss",
+              "sid": 122715325230044,
+              "parameters": {
+                "instance-variable": "hp",
+                "value": "Boss.hp - (1 + upg_dmg)"
+              }
+            },
+            {
+              "id": "set-text",
+              "objectClass": "Boss_HP",
+              "sid": 377718299216020,
+              "parameters": {
+                "text": "\"ХРАНИТЕЛЬ ТИШИНЫ: \" & max(Boss.hp, 0)"
+              }
+            }
+          ],
+          "sid": 259366835136875,
+          "children": [
+            {
+              "eventType": "block",
+              "conditions": [
+                {
+                  "id": "compare-instance-variable",
+                  "objectClass": "Boss",
+                  "sid": 123462572437283,
+                  "parameters": {
+                    "instance-variable": "hp",
+                    "comparison": 3,
+                    "value": "0"
+                  }
+                }
+              ],
+              "actions": [
+                {
+                  "id": "destroy",
+                  "objectClass": "Boss",
+                  "sid": 624950680418884
+                },
+                {
+                  "id": "wait",
+                  "objectClass": "System",
+                  "sid": 564547600387297,
+                  "parameters": {
+                    "seconds": "1.5",
+                    "use-timescale": true
+                  }
+                },
+                {
+                  "id": "go-to-layout",
+                  "objectClass": "System",
+                  "sid": 701389786056883,
+                  "parameters": {
+                    "layout": "Win"
+                  }
+                }
+              ],
+              "sid": 416167229463640
+            }
+          ]
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-timer",
+              "objectClass": "HitBox",
+              "sid": 224208934678029,
+              "behaviorType": "Timer",
+              "parameters": {
+                "tag": "\"hit\""
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "destroy",
+              "objectClass": "HitBox",
+              "sid": 691635063389407
+            }
+          ],
+          "sid": 106359077975302
+        }
+      ],
+      "sid": 305403887815926
+    },
+    {
+      "eventType": "group",
+      "disabled": false,
+      "title": "Шестерёнки",
+      "description": "Сбор шестерёнок и счётчик.",
+      "isActiveOnStart": true,
+      "children": [
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-collision-with-another-object",
+              "objectClass": "Player_Base",
+              "sid": 870536388890460,
+              "parameters": {
+                "object": "Gear"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "destroy",
+              "objectClass": "Gear",
+              "sid": 755368082525749
+            },
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 470304438717009,
+              "parameters": {
+                "variable": "gears",
+                "value": "gears + 1"
+              }
+            },
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 217353243930244,
+              "parameters": {
+                "variable": "coins",
+                "value": "coins + 1"
+              }
+            },
+            {
+              "id": "set-text",
+              "objectClass": "HUD_Gears",
+              "sid": 124786353867729,
+              "parameters": {
+                "text": "\"ШЕСТЕРЁНКИ: \" & gears & \" / 5\""
+              }
+            }
+          ],
+          "sid": 782603652459171
+        }
+      ],
+      "sid": 560085735262271
+    },
+    {
+      "eventType": "group",
+      "disabled": false,
+      "title": "Здоровье",
+      "description": "Сердца, урон и рестарт.",
+      "isActiveOnStart": true,
+      "children": [
+        {
+          "eventType": "function-block",
+          "functionName": "HurtPlayer",
+          "functionDescription": "Отнимает сердце и возвращает игрока на старт.",
+          "functionReturnType": "none",
+          "functionParameters": [],
+          "conditions": [],
+          "actions": [
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 382827050906081,
+              "parameters": {
+                "variable": "hp",
+                "value": "hp - 1"
+              }
+            },
+            {
+              "id": "set-text",
+              "objectClass": "HUD_HP",
+              "sid": 440600569619331,
+              "parameters": {
+                "text": "left(\"♥♥♥♥♥♥\", max(hp, 0))"
+              }
+            },
+            {
+              "id": "set-position",
+              "objectClass": "Player_Base",
+              "sid": 813598199241326,
+              "parameters": {
+                "x": "90",
+                "y": "600"
+              }
+            }
+          ],
+          "children": [
+            {
+              "eventType": "block",
+              "conditions": [
+                {
+                  "id": "compare-eventvar",
+                  "objectClass": "System",
+                  "sid": 727694814045368,
+                  "parameters": {
+                    "variable": "hp",
+                    "comparison": 3,
+                    "value": "0"
+                  }
+                }
+              ],
+              "actions": [
+                {
+                  "id": "restart-layout",
+                  "objectClass": "System",
+                  "sid": 305444596514139
+                }
+              ],
+              "sid": 205137884627930
+            }
+          ],
+          "sid": 776479077297919
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-collision-with-another-object",
+              "objectClass": "Player_Base",
+              "sid": 709343396568079,
+              "parameters": {
+                "object": "Enemy"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "callFunction": "HurtPlayer",
+              "sid": 329038961176779,
+              "parameters": []
+            }
+          ],
+          "sid": 118429824638745
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-collision-with-another-object",
+              "objectClass": "Player_Base",
+              "sid": 233846241909706,
+              "parameters": {
+                "object": "Shooter"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "callFunction": "HurtPlayer",
+              "sid": 432296843893832,
+              "parameters": []
+            }
+          ],
+          "sid": 597076374108614
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-collision-with-another-object",
+              "objectClass": "Player_Base",
+              "sid": 724326201097055,
+              "parameters": {
+                "object": "Boss"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "callFunction": "HurtPlayer",
+              "sid": 717921468135682,
+              "parameters": []
+            }
+          ],
+          "sid": 591330294666264
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-collision-with-another-object",
+              "objectClass": "Player_Base",
+              "sid": 553539642438722,
+              "parameters": {
+                "object": "Spike"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "callFunction": "HurtPlayer",
+              "sid": 631235065694665,
+              "parameters": []
+            }
+          ],
+          "sid": 358989717556650
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-collision-with-another-object",
+              "objectClass": "Player_Base",
+              "sid": 807484084910349,
+              "parameters": {
+                "object": "Spark"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "destroy",
+              "objectClass": "Spark",
+              "sid": 488134091323895
+            },
+            {
+              "callFunction": "HurtPlayer",
+              "sid": 660573413565989,
+              "parameters": []
+            }
+          ],
+          "sid": 809902790070152
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "compare-y",
+              "objectClass": "Player_Base",
+              "sid": 173371966050029,
+              "parameters": {
+                "comparison": 4,
+                "y-co-ordinate": "LayoutHeight + 80"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "restart-layout",
+              "objectClass": "System",
+              "sid": 687689829902316
+            }
+          ],
+          "sid": 239429582520007
+        }
+      ],
+      "sid": 452941403524973
+    },
+    {
+      "eventType": "group",
+      "disabled": false,
+      "title": "Опасности",
+      "description": "Батут подбрасывает, рельсы ускоряют.",
+      "isActiveOnStart": true,
+      "children": [
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-collision-with-another-object",
+              "objectClass": "Player_Base",
+              "sid": 474396193954405,
+              "parameters": {
+                "object": "Trampoline"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-vector-y",
+              "objectClass": "Player_Base",
+              "sid": 602566936647522,
+              "behaviorType": "Platform",
+              "parameters": {
+                "vector-y": "-950"
+              }
+            }
+          ],
+          "sid": 104569787968712
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "every-tick",
+              "objectClass": "System",
+              "sid": 680524890885188
+            },
+            {
+              "id": "is-overlapping-another-object",
+              "objectClass": "Player_Base",
+              "sid": 489941896111396,
+              "parameters": {
+                "object": "Rail"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-max-speed",
+              "objectClass": "Player_Base",
+              "sid": 731988483190225,
+              "behaviorType": "Platform",
+              "parameters": {
+                "max-speed": "baseSpeed * 1.6"
+              }
+            }
+          ],
+          "sid": 225512738605307
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "every-tick",
+              "objectClass": "System",
+              "sid": 746396971196799
+            },
+            {
+              "id": "is-overlapping-another-object",
+              "objectClass": "Player_Base",
+              "sid": 323149819905984,
+              "parameters": {
+                "object": "Rail"
+              },
+              "isInverted": true
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-max-speed",
+              "objectClass": "Player_Base",
+              "sid": 813422212468577,
+              "behaviorType": "Platform",
+              "parameters": {
+                "max-speed": "baseSpeed"
+              }
+            }
+          ],
+          "sid": 628934609666864
+        }
+      ],
+      "sid": 517608544139927
+    },
+    {
+      "eventType": "group",
+      "disabled": false,
+      "title": "Враги",
+      "description": "Ближний бой видит игрока и замахивается, дальний стреляет искрами.",
+      "isActiveOnStart": true,
+      "children": [
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "every-tick",
+              "objectClass": "System",
+              "sid": 655461457420210
+            },
+            {
+              "id": "has-los-to-object",
+              "objectClass": "Enemy",
+              "sid": 609588064926249,
+              "behaviorType": "LOS",
+              "parameters": {
+                "object": "Player_Base",
+                "image-point": "0"
+              }
+            },
+            {
+              "id": "compare-two-values",
+              "objectClass": "System",
+              "sid": 670310708052856,
+              "parameters": {
+                "first-value": "distance(Enemy.X, Enemy.Y, Player_Base.X, Player_Base.Y)",
+                "comparison": 2,
+                "second-value": "320"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-x",
+              "objectClass": "Enemy",
+              "sid": 887205758463450,
+              "parameters": {
+                "x": "Self.X + sign(Player_Base.X - Self.X) * 70 * dt"
+              }
+            },
+            {
+              "id": "set-mirrored",
+              "objectClass": "Enemy",
+              "sid": 696920293842418,
+              "parameters": {
+                "state": "Self.X < Player_Base.X ? \"not-mirrored\" : \"mirrored\""
+              }
+            }
+          ],
+          "sid": 620406870446210
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "every-tick",
+              "objectClass": "System",
+              "sid": 621521654996632
+            },
+            {
+              "id": "has-los-to-object",
+              "objectClass": "Enemy",
+              "sid": 538113530828549,
+              "behaviorType": "LOS",
+              "parameters": {
+                "object": "Player_Base",
+                "image-point": "0"
+              }
+            },
+            {
+              "id": "compare-two-values",
+              "objectClass": "System",
+              "sid": 795257809896735,
+              "parameters": {
+                "first-value": "distance(Enemy.X, Enemy.Y, Player_Base.X, Player_Base.Y)",
+                "comparison": 2,
+                "second-value": "80"
+              }
+            },
+            {
+              "id": "is-timer-running",
+              "objectClass": "Enemy",
+              "sid": 454670123445193,
+              "behaviorType": "Timer",
+              "parameters": {
+                "tag": "\"atk\""
+              },
+              "isInverted": true
+            }
+          ],
+          "actions": [
+            {
+              "id": "start-timer",
+              "objectClass": "Enemy",
+              "sid": 635087582706125,
+              "behaviorType": "Timer",
+              "parameters": {
+                "duration": "0.35",
+                "type": "once",
+                "tag": "\"atk\""
+              }
+            }
+          ],
+          "sid": 173258256707352
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-timer",
+              "objectClass": "Enemy",
+              "sid": 484506610304758,
+              "behaviorType": "Timer",
+              "parameters": {
+                "tag": "\"atk\""
+              }
+            },
+            {
+              "id": "compare-two-values",
+              "objectClass": "System",
+              "sid": 395317185944609,
+              "parameters": {
+                "first-value": "distance(Enemy.X, Enemy.Y, Player_Base.X, Player_Base.Y)",
+                "comparison": 2,
+                "second-value": "95"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "callFunction": "HurtPlayer",
+              "sid": 552204503063010,
+              "parameters": []
+            }
+          ],
+          "sid": 280916724389512
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "every-x-seconds",
+              "objectClass": "System",
+              "sid": 525894005681453,
+              "parameters": {
+                "interval-seconds": "1.45"
+              }
+            },
+            {
+              "id": "has-los-to-object",
+              "objectClass": "Shooter",
+              "sid": 765190227431356,
+              "behaviorType": "LOS",
+              "parameters": {
+                "object": "Player_Base",
+                "image-point": "0"
+              }
+            },
+            {
+              "id": "compare-two-values",
+              "objectClass": "System",
+              "sid": 777302030004758,
+              "parameters": {
+                "first-value": "distance(Shooter.X, Shooter.Y, Player_Base.X, Player_Base.Y)",
+                "comparison": 2,
+                "second-value": "410"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "create-object",
+              "objectClass": "System",
+              "sid": 240664575880284,
+              "parameters": {
+                "object-to-create": "Spark",
+                "layer": "\"Scene\"",
+                "x": "Shooter.X",
+                "y": "Shooter.Y - 60",
+                "create-hierarchy": false,
+                "template-name": "\"\""
+              }
+            },
+            {
+              "id": "set-angle-of-motion",
+              "objectClass": "Spark",
+              "sid": 782852561794345,
+              "behaviorType": "Bullet",
+              "parameters": {
+                "angle": "angle(Shooter.X, Shooter.Y - 60, Player_Base.X, Player_Base.Y - 20)"
+              }
+            },
+            {
+              "id": "set-speed",
+              "objectClass": "Spark",
+              "sid": 691861962899062,
+              "behaviorType": "Bullet",
+              "parameters": {
+                "speed": "305"
+              }
+            }
+          ],
+          "sid": 667482210328428
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-collision-with-another-object",
+              "objectClass": "Spark",
+              "sid": 734879524294252,
+              "parameters": {
+                "object": "Cage"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "destroy",
+              "objectClass": "Spark",
+              "sid": 500009165762149
+            }
+          ],
+          "sid": 400741744671911
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-collision-with-another-object",
+              "objectClass": "Spark",
+              "sid": 832265943060523,
+              "parameters": {
+                "object": "Crates"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "destroy",
+              "objectClass": "Spark",
+              "sid": 646174357672031
+            }
+          ],
+          "sid": 666757916984095
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-collision-with-another-object",
+              "objectClass": "Spark",
+              "sid": 765940733572893,
+              "parameters": {
+                "object": "Ground"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "destroy",
+              "objectClass": "Spark",
+              "sid": 616161081772355
+            }
+          ],
+          "sid": 210902366059138
+        }
+      ],
+      "sid": 577266951773668
+    },
+    {
+      "eventType": "group",
+      "disabled": false,
+      "title": "Босс",
+      "description": "Хранитель Тишины: залпы искр, вторая фаза после половины здоровья.",
+      "isActiveOnStart": true,
+      "children": [
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "every-x-seconds",
+              "objectClass": "System",
+              "sid": 899816642332258,
+              "parameters": {
+                "interval-seconds": "2.0"
+              }
+            },
+            {
+              "id": "compare-two-values",
+              "objectClass": "System",
+              "sid": 259045779797108,
+              "parameters": {
+                "first-value": "LayoutName",
+                "comparison": 0,
+                "second-value": "\"Level 3\""
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "create-object",
+              "objectClass": "System",
+              "sid": 107959254412119,
+              "parameters": {
+                "object-to-create": "Spark",
+                "layer": "\"Scene\"",
+                "x": "Boss.X",
+                "y": "Boss.Y - 90",
+                "create-hierarchy": false,
+                "template-name": "\"\""
+              }
+            },
+            {
+              "id": "set-angle-of-motion",
+              "objectClass": "Spark",
+              "sid": 346319493957345,
+              "behaviorType": "Bullet",
+              "parameters": {
+                "angle": "angle(Boss.X, Boss.Y - 90, Player_Base.X, Player_Base.Y - 20) - 12"
+              }
+            },
+            {
+              "id": "set-speed",
+              "objectClass": "Spark",
+              "sid": 619702451112143,
+              "behaviorType": "Bullet",
+              "parameters": {
+                "speed": "240"
+              }
+            },
+            {
+              "id": "create-object",
+              "objectClass": "System",
+              "sid": 866554093101971,
+              "parameters": {
+                "object-to-create": "Spark",
+                "layer": "\"Scene\"",
+                "x": "Boss.X",
+                "y": "Boss.Y - 90",
+                "create-hierarchy": false,
+                "template-name": "\"\""
+              }
+            },
+            {
+              "id": "set-angle-of-motion",
+              "objectClass": "Spark",
+              "sid": 194567232396323,
+              "behaviorType": "Bullet",
+              "parameters": {
+                "angle": "angle(Boss.X, Boss.Y - 90, Player_Base.X, Player_Base.Y - 20)"
+              }
+            },
+            {
+              "id": "set-speed",
+              "objectClass": "Spark",
+              "sid": 702212680692708,
+              "behaviorType": "Bullet",
+              "parameters": {
+                "speed": "240"
+              }
+            },
+            {
+              "id": "create-object",
+              "objectClass": "System",
+              "sid": 814309754169511,
+              "parameters": {
+                "object-to-create": "Spark",
+                "layer": "\"Scene\"",
+                "x": "Boss.X",
+                "y": "Boss.Y - 90",
+                "create-hierarchy": false,
+                "template-name": "\"\""
+              }
+            },
+            {
+              "id": "set-angle-of-motion",
+              "objectClass": "Spark",
+              "sid": 238749146710971,
+              "behaviorType": "Bullet",
+              "parameters": {
+                "angle": "angle(Boss.X, Boss.Y - 90, Player_Base.X, Player_Base.Y - 20) + 12"
+              }
+            },
+            {
+              "id": "set-speed",
+              "objectClass": "Spark",
+              "sid": 203712332522580,
+              "behaviorType": "Bullet",
+              "parameters": {
+                "speed": "240"
+              }
+            }
+          ],
+          "sid": 712010872952231
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "every-x-seconds",
+              "objectClass": "System",
+              "sid": 249599241710757,
+              "parameters": {
+                "interval-seconds": "1.1"
+              }
+            },
+            {
+              "id": "compare-two-values",
+              "objectClass": "System",
+              "sid": 851742135860311,
+              "parameters": {
+                "first-value": "LayoutName",
+                "comparison": 0,
+                "second-value": "\"Level 3\""
+              }
+            },
+            {
+              "id": "compare-instance-variable",
+              "objectClass": "Boss",
+              "sid": 294815483043287,
+              "parameters": {
+                "instance-variable": "hp",
+                "comparison": 3,
+                "value": "26"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "create-object",
+              "objectClass": "System",
+              "sid": 276897525576580,
+              "parameters": {
+                "object-to-create": "Spark",
+                "layer": "\"Scene\"",
+                "x": "Boss.X",
+                "y": "Boss.Y - 70",
+                "create-hierarchy": false,
+                "template-name": "\"\""
+              }
+            },
+            {
+              "id": "set-angle-of-motion",
+              "objectClass": "Spark",
+              "sid": 563856300537661,
+              "behaviorType": "Bullet",
+              "parameters": {
+                "angle": "angle(Boss.X, Boss.Y - 70, Player_Base.X, Player_Base.Y - 20)"
+              }
+            },
+            {
+              "id": "set-speed",
+              "objectClass": "Spark",
+              "sid": 822056061799562,
+              "behaviorType": "Bullet",
+              "parameters": {
+                "speed": "300"
+              }
+            }
+          ],
+          "sid": 412664806131278
+        }
+      ],
+      "sid": 444867946695546
+    },
+    {
+      "eventType": "group",
+      "disabled": false,
+      "title": "Финиш уровня",
+      "description": "Дойти до правого края и собрать минимум 5 шестерёнок.",
+      "isActiveOnStart": true,
+      "children": [
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "compare-x",
+              "objectClass": "Player_Base",
+              "sid": 306087414552596,
+              "parameters": {
+                "comparison": 4,
+                "x-co-ordinate": "1150"
+              }
+            },
+            {
+              "id": "compare-eventvar",
+              "objectClass": "System",
+              "sid": 579163123161472,
+              "parameters": {
+                "variable": "gears",
+                "comparison": 5,
+                "value": "5"
+              }
+            },
+            {
+              "id": "compare-two-values",
+              "objectClass": "System",
+              "sid": 290865478463157,
+              "parameters": {
+                "first-value": "LayoutName",
+                "comparison": 0,
+                "second-value": "\"Level 1\""
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 173250622189250,
+              "parameters": {
+                "variable": "targetLayout",
+                "value": "\"Level 2\""
+              }
+            },
+            {
+              "id": "go-to-layout",
+              "objectClass": "System",
+              "sid": 470263987057592,
+              "parameters": {
+                "layout": "Shop"
+              }
+            }
+          ],
+          "sid": 781012738630766
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "compare-x",
+              "objectClass": "Player_Base",
+              "sid": 432870351358256,
+              "parameters": {
+                "comparison": 4,
+                "x-co-ordinate": "1150"
+              }
+            },
+            {
+              "id": "compare-eventvar",
+              "objectClass": "System",
+              "sid": 414149092400998,
+              "parameters": {
+                "variable": "gears",
+                "comparison": 5,
+                "value": "5"
+              }
+            },
+            {
+              "id": "compare-two-values",
+              "objectClass": "System",
+              "sid": 769195927893349,
+              "parameters": {
+                "first-value": "LayoutName",
+                "comparison": 0,
+                "second-value": "\"Level 2\""
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 551067222477290,
+              "parameters": {
+                "variable": "targetLayout",
+                "value": "\"Level 3\""
+              }
+            },
+            {
+              "id": "go-to-layout",
+              "objectClass": "System",
+              "sid": 795681886366170,
+              "parameters": {
+                "layout": "Shop"
+              }
+            }
+          ],
+          "sid": 866723694047882
+        }
+      ],
+      "sid": 175208386605753
+    },
+    {
+      "eventType": "group",
+      "disabled": false,
+      "title": "Пауза",
+      "description": "Esc останавливает игру и показывает плашку.",
+      "isActiveOnStart": true,
+      "children": [
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-key-pressed",
+              "objectClass": "Keyboard",
+              "sid": 539449042356574,
+              "parameters": {
+                "key": 27
+              }
+            },
+            {
+              "id": "compare-eventvar",
+              "objectClass": "System",
+              "sid": 552343828395301,
+              "parameters": {
+                "variable": "paused",
+                "comparison": 0,
+                "value": "0"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 655925202142574,
+              "parameters": {
+                "variable": "paused",
+                "value": "1"
+              }
+            },
+            {
+              "id": "set-time-scale",
+              "objectClass": "System",
+              "sid": 533968133002029,
+              "parameters": {
+                "time-scale": "0"
+              }
+            },
+            {
+              "id": "set-visible",
+              "objectClass": "Pause_Text",
+              "sid": 534431372684074,
+              "parameters": {
+                "visibility": "visible"
+              }
+            }
+          ],
+          "sid": 280710395196293
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-key-pressed",
+              "objectClass": "Keyboard",
+              "sid": 585322207957637,
+              "parameters": {
+                "key": 27
+              }
+            },
+            {
+              "id": "compare-eventvar",
+              "objectClass": "System",
+              "sid": 809596116799426,
+              "parameters": {
+                "variable": "paused",
+                "comparison": 1,
+                "value": "1"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 469114730517650,
+              "parameters": {
+                "variable": "paused",
+                "value": "0"
+              }
+            },
+            {
+              "id": "set-time-scale",
+              "objectClass": "System",
+              "sid": 380283266173666,
+              "parameters": {
+                "time-scale": "1"
+              }
+            },
+            {
+              "id": "set-visible",
+              "objectClass": "Pause_Text",
+              "sid": 719312706866292,
+              "parameters": {
+                "visibility": "invisible"
+              }
+            }
+          ],
+          "sid": 373759164119799
+        }
+      ],
+      "sid": 782419018880135
+    },
+    {
+      "eventType": "group",
+      "disabled": false,
+      "title": "Меню",
+      "description": "Главное меню: новая игра и продолжение.",
+      "isActiveOnStart": true,
+      "children": [
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-start-of-layout",
+              "objectClass": "System",
+              "sid": 483281178371053
+            },
+            {
+              "id": "compare-two-values",
+              "objectClass": "System",
+              "sid": 392894242307509,
+              "parameters": {
+                "first-value": "LayoutName",
+                "comparison": 0,
+                "second-value": "\"Menu\""
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 637850602154149,
+              "parameters": {
+                "variable": "targetLayout",
+                "value": "\"Level 1\""
+              }
+            },
+            {
+              "id": "check-item-exists",
+              "objectClass": "LocalStorage",
+              "sid": 477295666860986,
+              "parameters": {
+                "key": "\"save\""
+              }
+            }
+          ],
+          "sid": 263182352349189
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-item-exists",
+              "objectClass": "LocalStorage",
+              "sid": 715809533449494,
+              "parameters": {
+                "key": "\"save\""
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-text",
+              "objectClass": "Menu_Continue",
+              "sid": 195498037797428,
+              "parameters": {
+                "text": "\"ПРОДОЛЖИТЬ\""
+              }
+            }
+          ],
+          "sid": 708831283897792
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-item-missing",
+              "objectClass": "LocalStorage",
+              "sid": 282226484789645,
+              "parameters": {
+                "key": "\"save\""
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-text",
+              "objectClass": "Menu_Continue",
+              "sid": 445464773779197,
+              "parameters": {
+                "text": "\"ПРОДОЛЖИТЬ (нет сохранения)\""
+              }
+            }
+          ],
+          "sid": 311373598856324
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-object-clicked",
+              "objectClass": "Mouse",
+              "sid": 144893282288544,
+              "parameters": {
+                "mouse-button": "left",
+                "click-type": "clicked",
+                "object-clicked": "Menu_Settings"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "go-to-layout",
+              "objectClass": "System",
+              "sid": 235469970852422,
+              "parameters": {
+                "layout": "Settings"
+              }
+            }
+          ],
+          "sid": 374591692258040
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-object-clicked",
+              "objectClass": "Mouse",
+              "sid": 341124513610121,
+              "parameters": {
+                "mouse-button": "left",
+                "click-type": "clicked",
+                "object-clicked": "Menu_New"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 124420697030943,
+              "parameters": {
+                "variable": "coins",
+                "value": "0"
+              }
+            },
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 379379900704248,
+              "parameters": {
+                "variable": "upg_hp",
+                "value": "0"
+              }
+            },
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 719718536768177,
+              "parameters": {
+                "variable": "upg_spd",
+                "value": "0"
+              }
+            },
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 201271929644628,
+              "parameters": {
+                "variable": "upg_dmg",
+                "value": "0"
+              }
+            },
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 630940433859246,
+              "parameters": {
+                "variable": "form",
+                "value": "0"
+              }
+            },
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 709699787034096,
+              "parameters": {
+                "variable": "maxhp",
+                "value": "3"
+              }
+            },
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 855298569967864,
+              "parameters": {
+                "variable": "hp",
+                "value": "3"
+              }
+            },
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 429442124458643,
+              "parameters": {
+                "variable": "targetLayout",
+                "value": "\"Level 1\""
+              }
+            },
+            {
+              "id": "remove-item",
+              "objectClass": "LocalStorage",
+              "sid": 620751143650567,
+              "parameters": {
+                "key": "\"save\""
+              }
+            },
+            {
+              "id": "go-to-layout",
+              "objectClass": "System",
+              "sid": 379879623426680,
+              "parameters": {
+                "layout": "Diary"
+              }
+            }
+          ],
+          "sid": 260360103186317
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-object-clicked",
+              "objectClass": "Mouse",
+              "sid": 782900659163019,
+              "parameters": {
+                "mouse-button": "left",
+                "click-type": "clicked",
+                "object-clicked": "Menu_Continue"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "get-item",
+              "objectClass": "LocalStorage",
+              "sid": 474007209219804,
+              "parameters": {
+                "key": "\"save\""
+              }
+            }
+          ],
+          "sid": 833911930646081
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-item-get",
+              "objectClass": "LocalStorage",
+              "sid": 446801181147015,
+              "parameters": {
+                "key": "\"save\""
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 449730473379397,
+              "parameters": {
+                "variable": "targetLayout",
+                "value": "tokenat(LocalStorage.itemvalue, 0, \"|\")"
+              }
+            },
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 832526059058196,
+              "parameters": {
+                "variable": "hp",
+                "value": "tokenat(LocalStorage.itemvalue, 1, \"|\")"
+              }
+            },
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 273688240275115,
+              "parameters": {
+                "variable": "maxhp",
+                "value": "tokenat(LocalStorage.itemvalue, 2, \"|\")"
+              }
+            },
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 205844772839111,
+              "parameters": {
+                "variable": "form",
+                "value": "tokenat(LocalStorage.itemvalue, 3, \"|\")"
+              }
+            },
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 743281227449378,
+              "parameters": {
+                "variable": "coins",
+                "value": "tokenat(LocalStorage.itemvalue, 4, \"|\")"
+              }
+            },
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 678983720200614,
+              "parameters": {
+                "variable": "upg_hp",
+                "value": "tokenat(LocalStorage.itemvalue, 5, \"|\")"
+              }
+            },
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 559845571803250,
+              "parameters": {
+                "variable": "upg_spd",
+                "value": "tokenat(LocalStorage.itemvalue, 6, \"|\")"
+              }
+            },
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 654946893646437,
+              "parameters": {
+                "variable": "upg_dmg",
+                "value": "tokenat(LocalStorage.itemvalue, 7, \"|\")"
+              }
+            },
+            {
+              "id": "go-to-layout",
+              "objectClass": "System",
+              "sid": 667007784947970,
+              "parameters": {
+                "layout": "Diary"
+              }
+            }
+          ],
+          "sid": 781487809002024
+        }
+      ],
+      "sid": 649495386234763
+    },
+    {
+      "eventType": "group",
+      "disabled": false,
+      "title": "Дневник",
+      "description": "Запись создателя парка перед каждым уровнем.",
+      "isActiveOnStart": true,
+      "children": [
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-start-of-layout",
+              "objectClass": "System",
+              "sid": 113083168187725
+            },
+            {
+              "id": "compare-two-values",
+              "objectClass": "System",
+              "sid": 527537810357105,
+              "parameters": {
+                "first-value": "LayoutName",
+                "comparison": 0,
+                "second-value": "\"Diary\""
+              }
+            },
+            {
+              "id": "compare-eventvar",
+              "objectClass": "System",
+              "sid": 777993261393728,
+              "parameters": {
+                "variable": "targetLayout",
+                "comparison": 0,
+                "value": "\"Level 1\""
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-text",
+              "objectClass": "Diary_Title",
+              "sid": 203754358780659,
+              "parameters": {
+                "text": "\"ЗАПИСЬ ПЕРВАЯ\""
+              }
+            },
+            {
+              "id": "set-text",
+              "objectClass": "Diary_Text",
+              "sid": 358564468852608,
+              "parameters": {
+                "text": "\"Двенадцатое марта. Сегодня я в последний раз завёл Главную карусель Радости — и она запела. Люди говорят, будто я построил парк. Неправда: я построил место, где город учился смеяться. Каждую шестерёнку я вытачивал сам и прятал по аттракционам — пусть радость достаётся тем, кто не боится заглянуть в тёмный угол. Мои заводные помощники разносят смех по аллеям, а клоун Клёпа — лучшая моя работа. Пока карусель крутится, тьме сюда не пройти.\""
+              }
+            }
+          ],
+          "sid": 559680247426711
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-start-of-layout",
+              "objectClass": "System",
+              "sid": 378707491428845
+            },
+            {
+              "id": "compare-two-values",
+              "objectClass": "System",
+              "sid": 431385719620209,
+              "parameters": {
+                "first-value": "LayoutName",
+                "comparison": 0,
+                "second-value": "\"Diary\""
+              }
+            },
+            {
+              "id": "compare-eventvar",
+              "objectClass": "System",
+              "sid": 757682256513358,
+              "parameters": {
+                "variable": "targetLayout",
+                "comparison": 0,
+                "value": "\"Level 2\""
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-text",
+              "objectClass": "Diary_Title",
+              "sid": 678158452190501,
+              "parameters": {
+                "text": "\"ЗАПИСЬ ВТОРАЯ. ПОСЛЕДНЯЯ\""
+              }
+            },
+            {
+              "id": "set-text",
+              "objectClass": "Diary_Text",
+              "sid": 507410389835395,
+              "parameters": {
+                "text": "\"Оно пришло в ночь большого представления. Не через ворота — через нас: через усталость, зависть и зевки в последних рядах. Хранитель Тишины вырос из тени под каруселью и за один час заглушил смех. Механизмы заржавели, помощники потухли и встали стражами пустых аллей. Я успел лишь разбросать шестерёнки по парку и остановить Главную карусель, запечатав её сердце. Если ты читаешь это, Клёпа, — прости. Собери шестерёнки, пройди парк и запусти карусель. Верни радость. Ты последний, кто помнит, как она звучит.\""
+              }
+            }
+          ],
+          "sid": 334414031097835
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-start-of-layout",
+              "objectClass": "System",
+              "sid": 320660440419506
+            },
+            {
+              "id": "compare-two-values",
+              "objectClass": "System",
+              "sid": 898323576779155,
+              "parameters": {
+                "first-value": "LayoutName",
+                "comparison": 0,
+                "second-value": "\"Diary\""
+              }
+            },
+            {
+              "id": "compare-eventvar",
+              "objectClass": "System",
+              "sid": 605612107289508,
+              "parameters": {
+                "variable": "targetLayout",
+                "comparison": 0,
+                "value": "\"Level 3\""
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-text",
+              "objectClass": "Diary_Title",
+              "sid": 143752878851467,
+              "parameters": {
+                "text": "\"ЗАПИСЬ ТРЕТЬЯ. ШПРЕХШТАЛМЕЙСТЕР\""
+              }
+            },
+            {
+              "id": "set-text",
+              "objectClass": "Diary_Text",
+              "sid": 464689093856184,
+              "parameters": {
+                "text": "\"Оно выбрало себе лицо. Хранитель Тишины не всегда был безымянным: когда-то он выходил на манеж в цилиндре и с улыбкой до ушей, и весь парк хлопал. Потом аплодисменты стихли, и он остался один в пустом шатре. Теперь он ходит, бегает и прыгает по арене, раскрывает над головой рваный купол, а когда ему мало — уходит в землю, как в люк. У него есть паузы: после прыжка, после выныривания и после того, как сложит купол. В эти секунды он стоит, будто ждёт аплодисментов. Это твой момент: бей в маску. Клёпа, он не устаёт — но у него есть паузы.\""
+              }
+            }
+          ],
+          "sid": 690400308298061
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-object-clicked",
+              "objectClass": "Mouse",
+              "sid": 380474465783582,
+              "parameters": {
+                "mouse-button": "left",
+                "click-type": "clicked",
+                "object-clicked": "Diary_Next"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "go-to-layout-by-name",
+              "objectClass": "System",
+              "sid": 676250423546409,
+              "parameters": {
+                "layout": "targetLayout"
+              }
+            }
+          ],
+          "sid": 191024394678044
+        }
+      ],
+      "sid": 519387835388150
+    },
+    {
+      "eventType": "group",
+      "disabled": false,
+      "title": "Магазин",
+      "description": "Улучшения за шестерёнки между уровнями.",
+      "isActiveOnStart": true,
+      "children": [
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-start-of-layout",
+              "objectClass": "System",
+              "sid": 399483241744642
+            },
+            {
+              "id": "compare-two-values",
+              "objectClass": "System",
+              "sid": 498863631538503,
+              "parameters": {
+                "first-value": "LayoutName",
+                "comparison": 0,
+                "second-value": "\"Shop\""
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-text",
+              "objectClass": "Shop_Coins",
+              "sid": 711580543449336,
+              "parameters": {
+                "text": "\"ШЕСТЕРЁНКИ: \" & coins"
+              }
+            },
+            {
+              "id": "set-text",
+              "objectClass": "Shop_HP",
+              "sid": 781325257147720,
+              "parameters": {
+                "text": "\"СЕРДЦА +1 — 3   (куплено: \" & upg_hp & \")\""
+              }
+            },
+            {
+              "id": "set-text",
+              "objectClass": "Shop_Speed",
+              "sid": 653841395437057,
+              "parameters": {
+                "text": "\"СКОРОСТЬ +10% — 3   (куплено: \" & upg_spd & \")\""
+              }
+            },
+            {
+              "id": "set-text",
+              "objectClass": "Shop_Damage",
+              "sid": 299013463385189,
+              "parameters": {
+                "text": "\"УРОН +1 — 4   (куплено: \" & upg_dmg & \")\""
+              }
+            }
+          ],
+          "sid": 206180322190041
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-object-clicked",
+              "objectClass": "Mouse",
+              "sid": 356457350476664,
+              "parameters": {
+                "mouse-button": "left",
+                "click-type": "clicked",
+                "object-clicked": "Shop_HP"
+              }
+            },
+            {
+              "id": "compare-eventvar",
+              "objectClass": "System",
+              "sid": 350292487053443,
+              "parameters": {
+                "variable": "coins",
+                "comparison": 5,
+                "value": "3"
+              }
+            },
+            {
+              "id": "compare-eventvar",
+              "objectClass": "System",
+              "sid": 723851538268472,
+              "parameters": {
+                "variable": "upg_hp",
+                "comparison": 3,
+                "value": "2"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 212683117801440,
+              "parameters": {
+                "variable": "coins",
+                "value": "coins - 3"
+              }
+            },
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 757014473919184,
+              "parameters": {
+                "variable": "upg_hp",
+                "value": "upg_hp + 1"
+              }
+            },
+            {
+              "id": "set-text",
+              "objectClass": "Shop_Coins",
+              "sid": 803318691450915,
+              "parameters": {
+                "text": "\"ШЕСТЕРЁНКИ: \" & coins"
+              }
+            },
+            {
+              "id": "set-text",
+              "objectClass": "Shop_HP",
+              "sid": 129277803560451,
+              "parameters": {
+                "text": "\"СЕРДЦА +1 — 3   (куплено: \" & upg_hp & \")\""
+              }
+            }
+          ],
+          "sid": 409991387682275
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-object-clicked",
+              "objectClass": "Mouse",
+              "sid": 861687962589236,
+              "parameters": {
+                "mouse-button": "left",
+                "click-type": "clicked",
+                "object-clicked": "Shop_Speed"
+              }
+            },
+            {
+              "id": "compare-eventvar",
+              "objectClass": "System",
+              "sid": 245995710278641,
+              "parameters": {
+                "variable": "coins",
+                "comparison": 5,
+                "value": "3"
+              }
+            },
+            {
+              "id": "compare-eventvar",
+              "objectClass": "System",
+              "sid": 566871464466485,
+              "parameters": {
+                "variable": "upg_spd",
+                "comparison": 3,
+                "value": "2"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 316817221624253,
+              "parameters": {
+                "variable": "coins",
+                "value": "coins - 3"
+              }
+            },
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 361736405204341,
+              "parameters": {
+                "variable": "upg_spd",
+                "value": "upg_spd + 1"
+              }
+            },
+            {
+              "id": "set-text",
+              "objectClass": "Shop_Coins",
+              "sid": 714701759372679,
+              "parameters": {
+                "text": "\"ШЕСТЕРЁНКИ: \" & coins"
+              }
+            },
+            {
+              "id": "set-text",
+              "objectClass": "Shop_Speed",
+              "sid": 794666899435411,
+              "parameters": {
+                "text": "\"СКОРОСТЬ +10% — 3   (куплено: \" & upg_spd & \")\""
+              }
+            }
+          ],
+          "sid": 603309472619279
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-object-clicked",
+              "objectClass": "Mouse",
+              "sid": 285037782777970,
+              "parameters": {
+                "mouse-button": "left",
+                "click-type": "clicked",
+                "object-clicked": "Shop_Damage"
+              }
+            },
+            {
+              "id": "compare-eventvar",
+              "objectClass": "System",
+              "sid": 236251528446836,
+              "parameters": {
+                "variable": "coins",
+                "comparison": 5,
+                "value": "4"
+              }
+            },
+            {
+              "id": "compare-eventvar",
+              "objectClass": "System",
+              "sid": 209843811534571,
+              "parameters": {
+                "variable": "upg_dmg",
+                "comparison": 3,
+                "value": "2"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 797919598070395,
+              "parameters": {
+                "variable": "coins",
+                "value": "coins - 4"
+              }
+            },
+            {
+              "id": "set-eventvar-value",
+              "objectClass": "System",
+              "sid": 650082184691286,
+              "parameters": {
+                "variable": "upg_dmg",
+                "value": "upg_dmg + 1"
+              }
+            },
+            {
+              "id": "set-text",
+              "objectClass": "Shop_Coins",
+              "sid": 469501243111904,
+              "parameters": {
+                "text": "\"ШЕСТЕРЁНКИ: \" & coins"
+              }
+            },
+            {
+              "id": "set-text",
+              "objectClass": "Shop_Damage",
+              "sid": 560645494216725,
+              "parameters": {
+                "text": "\"УРОН +1 — 4   (куплено: \" & upg_dmg & \")\""
+              }
+            }
+          ],
+          "sid": 833517468106920
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-object-clicked",
+              "objectClass": "Mouse",
+              "sid": 181946532335760,
+              "parameters": {
+                "mouse-button": "left",
+                "click-type": "clicked",
+                "object-clicked": "Shop_Next"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "go-to-layout-by-name",
+              "objectClass": "System",
+              "sid": 583133827144952,
+              "parameters": {
+                "layout": "targetLayout"
+              }
+            }
+          ],
+          "sid": 173969381713085
+        }
+      ],
+      "sid": 190607649793843
+    },
+    {
+      "eventType": "group",
+      "disabled": false,
+      "title": "Победа",
+      "description": "Финальный экран.",
+      "isActiveOnStart": true,
+      "children": [
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-start-of-layout",
+              "objectClass": "System",
+              "sid": 283802601192131
+            },
+            {
+              "id": "compare-two-values",
+              "objectClass": "System",
+              "sid": 218736816960091,
+              "parameters": {
+                "first-value": "LayoutName",
+                "comparison": 0,
+                "second-value": "\"Win\""
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "remove-item",
+              "objectClass": "LocalStorage",
+              "sid": 390977041546118,
+              "parameters": {
+                "key": "\"save\""
+              }
+            }
+          ],
+          "sid": 390214171300093
+        },
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-object-clicked",
+              "objectClass": "Mouse",
+              "sid": 718922799665305,
+              "parameters": {
+                "mouse-button": "left",
+                "click-type": "clicked",
+                "object-clicked": "Win_Menu"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "go-to-layout",
+              "objectClass": "System",
+              "sid": 146363381163160,
+              "parameters": {
+                "layout": "Menu"
+              }
+            }
+          ],
+          "sid": 661277253681997
+        }
+      ],
+      "sid": 799202714351991
+    },
+    {
+      "eventType": "group",
+      "disabled": false,
+      "title": "Настройки",
+      "description": "Экран с раскладкой управления.",
+      "isActiveOnStart": true,
+      "children": [
+        {
+          "eventType": "block",
+          "conditions": [
+            {
+              "id": "on-object-clicked",
+              "objectClass": "Mouse",
+              "sid": 388675275337598,
+              "parameters": {
+                "mouse-button": "left",
+                "click-type": "clicked",
+                "object-clicked": "Settings_Back"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "id": "go-to-layout",
+              "objectClass": "System",
+              "sid": 409490244051809,
+              "parameters": {
+                "layout": "Menu"
+              }
+            }
+          ],
+          "sid": 410179647239951
+        }
+      ],
+      "sid": 840043517021061
+    }
+  ],
+  "sid": 225421672013344
+}
