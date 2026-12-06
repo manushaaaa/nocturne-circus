@@ -13,7 +13,7 @@
 | Что | Где |
 |---|---|
 | Проект Construct 3 (`.c3p`) | [Releases → Nocturne-Circus.c3p](https://github.com/manushaaaa/nocturne-circus/releases/latest) |
-| Всё вместе: игра, исходники, Construct, документы | [Releases → NocturneCircus_проект.zip](https://github.com/manushaaaa/nocturne-circus/releases/latest) |
+| Всё вместе: игра, исходники, Construct, документы | [Releases → NocturneCircus_Project_ru.zip](https://github.com/manushaaaa/nocturne-circus/releases/latest) |
 
 Ни ссылка на игру, ни файлы не требуют входа в аккаунт.
 
