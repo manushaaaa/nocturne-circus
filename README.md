@@ -16,6 +16,7 @@
 | Всё вместе: игра, исходники, Construct, документы | [Releases → NocturneCircus_Project_ru.zip](https://github.com/manushaaaa/nocturne-circus/releases/latest) |
 
 Ни ссылка на игру, ни файлы не требуют входа в аккаунт.
+Страница со всеми кнопками: https://manushaaaa.github.io/nocturne-circus/download.html
 
 ## Управление
 
