@@ -1,7 +1,7 @@
 {
 	"name": "Nocturne Circus Lite",
 	"short_name": "Nocturne Circus Lite",
-	"description": "Nocturne Circus Lite: один уровень, платформер на событиях. Урезанная версия под лимиты Free Edition.",
+	"description": "Nocturne Circus Lite: три уровня, анимации, враги и босс. Версия под лимиты Free Edition.",
 	"start_url": "index.html",
 	"display": "fullscreen",
 	"orientation": "landscape",

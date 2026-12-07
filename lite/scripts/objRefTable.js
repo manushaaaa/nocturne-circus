@@ -16,6 +16,8 @@ self.C3_GetObjectRefTable = function () {
 		C3.Behaviors.Platform.Acts.SetJumpStrength,
 		C3.Behaviors.Platform.Acts.SetDoubleJumpEnabled,
 		C3.Plugins.Text.Acts.SetText,
+		C3.Plugins.System.Cnds.Compare,
+		C3.Plugins.System.Exps.layoutname,
 		C3.Plugins.Keyboard.Cnds.IsKeyDown,
 		C3.Behaviors.Platform.Acts.SimulateControl,
 		C3.Plugins.Sprite.Acts.SetAnim,
@@ -28,15 +30,16 @@ self.C3_GetObjectRefTable = function () {
 		C3.Plugins.Sprite.Exps.Y,
 		C3.Plugins.Sprite.Cnds.OnCollision,
 		C3.Plugins.Sprite.Acts.Destroy,
-		C3.Plugins.System.Cnds.Compare,
+		C3.Plugins.Sprite.Cnds.CompareInstanceVar,
+		C3.Plugins.Text.Acts.SetVisible,
+		C3.Plugins.Sprite.Cnds.OnAnimFinished,
 		C3.Plugins.System.Exps.left,
 		C3.Plugins.System.Exps.max,
-		C3.Plugins.Sprite.Cnds.CompareInstanceVar,
 		C3.Plugins.System.Acts.RestartLayout,
 		C3.Plugins.Sprite.Cnds.CompareY,
 		C3.Plugins.System.Exps.layoutheight,
 		C3.Plugins.Sprite.Cnds.CompareX,
-		C3.Plugins.Text.Acts.SetVisible
+		C3.Plugins.System.Acts.GoToLayout
 	];
 };
 self.C3_JsPropNameTable = [
@@ -53,6 +56,7 @@ self.C3_JsPropNameTable = [
 	{Gear: 0},
 	{Sine: 0},
 	{Enemy: 0},
+	{Boss: 0},
 	{HUD_Gears: 0},
 	{HUD_HP: 0},
 	{HUD_Hint: 0},
@@ -69,6 +73,7 @@ self.InstanceType = {
 	Clown: class extends self.ISpriteInstance {},
 	Gear: class extends self.ISpriteInstance {},
 	Enemy: class extends self.ISpriteInstance {},
+	Boss: class extends self.ISpriteInstance {},
 	HUD_Gears: class extends self.ITextInstance {},
 	HUD_HP: class extends self.ITextInstance {},
 	HUD_Hint: class extends self.ITextInstance {},

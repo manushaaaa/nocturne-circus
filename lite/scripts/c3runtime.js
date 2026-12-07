@@ -1408,6 +1408,12 @@ self.C3_ExpressionFuncs = [
 		() => 760,
 		() => "ШЕСТЕРЁНКИ: 0 / 5",
 		() => "♥♥♥",
+		p => {
+			const f0 = p._GetNode(0).GetBoundMethod();
+			return () => f0();
+		},
+		() => "Level 3",
+		() => 20,
 		() => "Управление",
 		() => "Walk_Left",
 		() => "Walk_Right",
@@ -1426,7 +1432,8 @@ self.C3_ExpressionFuncs = [
 			const n0 = p._GetNode(0);
 			return () => (and("ШЕСТЕРЁНКИ: ", n0.ExpInstVar()) + " / 5");
 		},
-		() => "Бой и урон",
+		() => "Удар",
+		() => "Attack",
 		p => {
 			const n0 = p._GetNode(0);
 			const n1 = p._GetNode(1);
@@ -1434,17 +1441,19 @@ self.C3_ExpressionFuncs = [
 			const n3 = p._GetNode(3);
 			return () => C3.distanceTo(n0.ExpObject(), n1.ExpObject(), n2.ExpObject(), n3.ExpObject());
 		},
-		() => 90,
+		() => 150,
 		p => {
 			const n0 = p._GetNode(0);
 			return () => (n0.ExpInstVar() - 1);
 		},
+		() => "Урон",
 		p => {
 			const f0 = p._GetNode(0).GetBoundMethod();
 			const f1 = p._GetNode(1).GetBoundMethod();
 			const n2 = p._GetNode(2);
 			return () => f0("♥♥♥", f1(n2.ExpInstVar(), 0));
 		},
+		() => 90,
 		() => 600,
 		p => {
 			const f0 = p._GetNode(0).GetBoundMethod();
@@ -1452,7 +1461,9 @@ self.C3_ExpressionFuncs = [
 		},
 		() => "Финиш",
 		() => 1150,
-		() => 5
+		() => 5,
+		() => "Level 1",
+		() => "Level 2"
 ];
 
 
