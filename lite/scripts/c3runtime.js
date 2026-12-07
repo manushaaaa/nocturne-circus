@@ -1453,14 +1453,14 @@ self.C3_ExpressionFuncs = [
 			const n2 = p._GetNode(2);
 			return () => f0("♥♥♥", f1(n2.ExpInstVar(), 0));
 		},
-		() => 90,
-		() => 600,
+		() => 67,
+		() => 450,
 		p => {
 			const f0 = p._GetNode(0).GetBoundMethod();
 			return () => (f0() + 80);
 		},
 		() => "Финиш",
-		() => 1150,
+		() => 862,
 		() => 5,
 		() => "Level 1",
 		() => "Level 2"

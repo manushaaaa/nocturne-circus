@@ -225,21 +225,21 @@ def layer(name, instances, parallax=1.0):
 
 def base_objects():
     return [
-        inst("Ground", 0, 600, 1280, 120, 0, 0, props=dict(TILED_PROPS), behaviors=solid_b()),
-        inst("Cage", 420, 600, 220, 152, 0.5, 1, behaviors=solid_b()),
-        inst("Cage", 980, 600, 220, 152, 0.5, 1, behaviors=solid_b()),
-        inst("Crates", 700, 600, 110, 76, 0.5, 1, behaviors=solid_b()),
-        inst("Gear", 200, 556, 32, 32, 0.5, 0.5),
-        inst("Gear", 560, 556, 32, 32, 0.5, 0.5),
-        inst("Gear", 640, 556, 32, 32, 0.5, 0.5),
-        inst("Gear", 820, 556, 32, 32, 0.5, 0.5),
-        inst("Gear", 1160, 480, 32, 32, 0.5, 0.5),
-        inst("Gear", 1230, 556, 32, 32, 0.5, 0.5),
-        inst("Enemy", 620, 600, 98, 130, 0.5, 1, behaviors=sine_b(), anim_name="Variants"),
-        inst("Enemy", 900, 600, 98, 130, 0.5, 1, behaviors=sine_b(), anim_name="Variants"),
-        inst("Player_Base", 90, 600, 27, 42, 0.5, 1, behaviors=platform_b()),
-        inst("Clown", 90, 600, 118, 158, 0.5, 1, anim_name="Walk_Down"),
-        inst("Background", 0, 0, 1280, 720, 0, 0),
+        inst("Ground", 0, 450, 960, 90, 0, 0, props=dict(TILED_PROPS), behaviors=solid_b()),
+        inst("Cage", 315, 450, 220, 152, 0.5, 1, behaviors=solid_b()),
+        inst("Cage", 735, 450, 220, 152, 0.5, 1, behaviors=solid_b()),
+        inst("Crates", 525, 450, 110, 76, 0.5, 1, behaviors=solid_b()),
+        inst("Gear", 150, 417, 32, 32, 0.5, 0.5),
+        inst("Gear", 420, 417, 32, 32, 0.5, 0.5),
+        inst("Gear", 480, 417, 32, 32, 0.5, 0.5),
+        inst("Gear", 615, 417, 32, 32, 0.5, 0.5),
+        inst("Gear", 870, 360, 32, 32, 0.5, 0.5),
+        inst("Gear", 922, 417, 32, 32, 0.5, 0.5),
+        inst("Enemy", 465, 450, 98, 130, 0.5, 1, behaviors=sine_b(), anim_name="Variants"),
+        inst("Enemy", 675, 450, 98, 130, 0.5, 1, behaviors=sine_b(), anim_name="Variants"),
+        inst("Player_Base", 67, 450, 27, 42, 0.5, 1, behaviors=platform_b()),
+        inst("Clown", 67, 450, 118, 158, 0.5, 1, anim_name="Walk_Down"),
+        inst("Background", 0, 0, 960, 540, 0, 0),
     ]
 
 def level_layout(name, objects_list):
@@ -249,50 +249,50 @@ def level_layout(name, objects_list):
         text_inst("HUD_Gears", "ШЕСТЕРЁНКИ: 0 / 5", 20, 14, 380, 26),
         text_inst("HUD_HP", "♥♥♥", 20, 42, 200, 26),
         text_inst("HUD_Hint", "A / D — идти · ПРОБЕЛ — прыжок · J — удар", 20, 70, 620, 22, 13),
-        text_inst("Win_Text", "ПАРК ПРОСНУЛСЯ", 300, 300, 680, 80, 44, "center", visible=False),
+        text_inst("Win_Text", "ПАРК ПРОСНУЛСЯ", 200, 260, 560, 80, 44, "center", visible=False),
     ]
     return {"name": name, "layers": [layer("Scene", objs), layer("UI", ui, 0)],
-            "sid": sid(), "nonworld-instances": [], "effectTypes": [], "width": 1280, "height": 720,
+            "sid": sid(), "nonworld-instances": [], "effectTypes": [], "width": 960, "height": 540,
             "unboundedScrolling": False, "eventSheet": "Game"}
 
 L1 = level_layout("Level 1", base_objects())
 
 L2_objects = [
-    inst("Ground", 0, 600, 520, 120, 0, 0, props=dict(TILED_PROPS), behaviors=solid_b()),
-    inst("Ground", 640, 600, 640, 120, 0, 0, props=dict(TILED_PROPS), behaviors=solid_b()),
-    inst("Ground", 250, 470, 220, 24, 0, 0, props=dict(TILED_PROPS), behaviors=solid_b()),
-    inst("Ground", 760, 410, 200, 24, 0, 0, props=dict(TILED_PROPS), behaviors=solid_b()),
-    inst("Ground", 1000, 330, 180, 24, 0, 0, props=dict(TILED_PROPS), behaviors=solid_b()),
-    inst("Ground", 520, 300, 160, 24, 0, 0, props=dict(TILED_PROPS), behaviors=solid_b()),
-    inst("Cage", 440, 600, 220, 152, 0.5, 1, behaviors=solid_b()),
-    inst("Cage", 900, 600, 220, 152, 0.5, 1, behaviors=solid_b()),
-    inst("Crates", 150, 600, 110, 76, 0.5, 1, behaviors=solid_b()),
-    inst("Crates", 1120, 600, 110, 76, 0.5, 1, behaviors=solid_b()),
-    inst("Gear", 300, 430, 32, 32, 0.5, 0.5),
-    inst("Gear", 800, 370, 32, 32, 0.5, 0.5),
-    inst("Gear", 1040, 290, 32, 32, 0.5, 0.5),
-    inst("Gear", 560, 260, 32, 32, 0.5, 0.5),
-    inst("Gear", 240, 556, 32, 32, 0.5, 0.5),
-    inst("Gear", 1190, 556, 32, 32, 0.5, 0.5),
-    inst("Enemy", 720, 600, 98, 130, 0.5, 1, behaviors=sine_b(), anim_name="Variants"),
-    inst("Enemy", 1000, 600, 98, 130, 0.5, 1, behaviors=sine_b(), anim_name="Variants"),
-    inst("Enemy", 330, 470, 98, 130, 0.5, 1, behaviors=sine_b(45), anim_name="Variants"),
-    inst("Player_Base", 90, 600, 27, 42, 0.5, 1, behaviors=platform_b()),
-    inst("Clown", 90, 600, 118, 158, 0.5, 1, anim_name="Walk_Down"),
-    inst("Background", 0, 0, 1280, 720, 0, 0),
+    inst("Ground", 0, 450, 390, 90, 0, 0, props=dict(TILED_PROPS), behaviors=solid_b()),
+    inst("Ground", 480, 450, 480, 90, 0, 0, props=dict(TILED_PROPS), behaviors=solid_b()),
+    inst("Ground", 187, 352, 220, 24, 0, 0, props=dict(TILED_PROPS), behaviors=solid_b()),
+    inst("Ground", 570, 307, 200, 24, 0, 0, props=dict(TILED_PROPS), behaviors=solid_b()),
+    inst("Ground", 750, 247, 180, 24, 0, 0, props=dict(TILED_PROPS), behaviors=solid_b()),
+    inst("Ground", 390, 225, 160, 24, 0, 0, props=dict(TILED_PROPS), behaviors=solid_b()),
+    inst("Cage", 330, 450, 220, 152, 0.5, 1, behaviors=solid_b()),
+    inst("Cage", 675, 450, 220, 152, 0.5, 1, behaviors=solid_b()),
+    inst("Crates", 112, 450, 110, 76, 0.5, 1, behaviors=solid_b()),
+    inst("Crates", 840, 450, 110, 76, 0.5, 1, behaviors=solid_b()),
+    inst("Gear", 225, 322, 32, 32, 0.5, 0.5),
+    inst("Gear", 600, 277, 32, 32, 0.5, 0.5),
+    inst("Gear", 780, 217, 32, 32, 0.5, 0.5),
+    inst("Gear", 420, 195, 32, 32, 0.5, 0.5),
+    inst("Gear", 180, 417, 32, 32, 0.5, 0.5),
+    inst("Gear", 892, 417, 32, 32, 0.5, 0.5),
+    inst("Enemy", 540, 450, 98, 130, 0.5, 1, behaviors=sine_b(), anim_name="Variants"),
+    inst("Enemy", 750, 450, 98, 130, 0.5, 1, behaviors=sine_b(), anim_name="Variants"),
+    inst("Enemy", 247, 352, 98, 130, 0.5, 1, behaviors=sine_b(45), anim_name="Variants"),
+    inst("Player_Base", 67, 450, 27, 42, 0.5, 1, behaviors=platform_b()),
+    inst("Clown", 67, 450, 118, 158, 0.5, 1, anim_name="Walk_Down"),
+    inst("Background", 0, 0, 960, 540, 0, 0),
 ]
 L2 = level_layout("Level 2", L2_objects)
 
 L3_objects = [
-    inst("Ground", 0, 600, 1280, 120, 0, 0, props=dict(TILED_PROPS), behaviors=solid_b()),
-    inst("Cage", 300, 600, 220, 152, 0.5, 1, behaviors=solid_b()),
-    inst("Cage", 800, 600, 220, 152, 0.5, 1, behaviors=solid_b()),
-    inst("Enemy", 600, 600, 98, 130, 0.5, 1, behaviors=sine_b(), anim_name="Variants"),
-    inst("Enemy", 760, 600, 98, 130, 0.5, 1, behaviors=sine_b(), anim_name="Variants"),
-    inst("Boss", 1080, 600, 150, 250, 0.5, 1, behaviors=sine_b(50, 4)),
-    inst("Player_Base", 90, 600, 27, 42, 0.5, 1, behaviors=platform_b()),
-    inst("Clown", 90, 600, 118, 158, 0.5, 1, anim_name="Walk_Down"),
-    inst("Background", 0, 0, 1280, 720, 0, 0),
+    inst("Ground", 0, 450, 960, 90, 0, 0, props=dict(TILED_PROPS), behaviors=solid_b()),
+    inst("Cage", 225, 450, 220, 152, 0.5, 1, behaviors=solid_b()),
+    inst("Cage", 600, 450, 220, 152, 0.5, 1, behaviors=solid_b()),
+    inst("Enemy", 450, 450, 98, 130, 0.5, 1, behaviors=sine_b(), anim_name="Variants"),
+    inst("Enemy", 570, 450, 98, 130, 0.5, 1, behaviors=sine_b(), anim_name="Variants"),
+    inst("Boss", 810, 450, 150, 250, 0.5, 1, behaviors=sine_b(50, 4)),
+    inst("Player_Base", 67, 450, 27, 42, 0.5, 1, behaviors=platform_b()),
+    inst("Clown", 67, 450, 118, 158, 0.5, 1, anim_name="Walk_Down"),
+    inst("Background", 0, 0, 960, 540, 0, 0),
 ]
 L3 = level_layout("Level 3", L3_objects)
 
@@ -408,7 +408,7 @@ events.append(group("Урон", "Враг отнимает сердце; пад�
     block([c("on-collision-with-another-object", "Player_Base", {"object": "Enemy"})], [
         setinst("Player_Base", "hp", "Player_Base.hp - 1"),
         a("set-text", "HUD_HP", {"text": 'left("♥♥♥", max(Player_Base.hp, 0))'}),
-        a("set-position", "Player_Base", {"x": "90", "y": "600"}),
+        a("set-position", "Player_Base", {"x": "67", "y": "450"}),
     ], children=[
         block([c("compare-instance-variable", "Player_Base", {"instance-variable": "hp", "comparison": 3, "value": "0"})], [
             a("restart-layout")]),
@@ -417,10 +417,10 @@ events.append(group("Урон", "Враг отнимает сердце; пад�
 ]))
 
 events.append(group("Финиш", "1-2 уровни: 5 шестерёнок и правый край. 3-й — босс.", [
-    block([c("compare-x", "Player_Base", {"comparison": 4, "x-co-ordinate": "1150"}),
+    block([c("compare-x", "Player_Base", {"comparison": 4, "x-co-ordinate": "862"}),
            c("compare-instance-variable", "Player_Base", {"instance-variable": "gears", "comparison": 5, "value": "5"}),
            layout_is("Level 1")], [a("go-to-layout", "System", {"layout": "Level 2"})]),
-    block([c("compare-x", "Player_Base", {"comparison": 4, "x-co-ordinate": "1150"}),
+    block([c("compare-x", "Player_Base", {"comparison": 4, "x-co-ordinate": "862"}),
            c("compare-instance-variable", "Player_Base", {"instance-variable": "gears", "comparison": 5, "value": "5"}),
            layout_is("Level 2")], [a("go-to-layout", "System", {"layout": "Level 3"})]),
 ]))
@@ -460,7 +460,7 @@ project = {
         "loaderStyle": "progress-logo", "preloadSounds": True, "clearBackground": True,
         "enhancedAccelerationPrecision": True,
     },
-    "viewportWidth": 1280, "viewportHeight": 720, "firstLayout": "Level 1",
+    "viewportWidth": 960, "viewportHeight": 540, "firstLayout": "Level 1",
 }
 write_json("project.c3proj", project)
 
