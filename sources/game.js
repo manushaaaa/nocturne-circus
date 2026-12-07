@@ -16,6 +16,7 @@
   const OBSTACLE_TYPES={
     cage:{img:'obstacle-cage.png',crop:[0,0,1358,930],w:220,h:152,solidH:147,insetLeft:21,insetRight:1},
     cratesTall:{img:'obstacle-crates.png',crop:[150,135,750,480],w:96,h:112,insetX:1,insetTop:4},
+    carousel:{img:'obstacle-carousel.png',crop:[0,0,1380,963],w:280,h:195,solidH:195,insetLeft:16,insetRight:16},
     crates:{img:'obstacle-crates.png',crop:[102,176,1205,833],w:110,h:76,insetX:8,insetTop:0}
   };
   const obstacleSprites=Object.fromEntries(Object.values(OBSTACLE_TYPES).map(t=>{const img=new Image();img.src=t.img;return[t.img,img]}));
@@ -33,7 +34,7 @@
   // ===== УРОВНИ (1 и 2 играбельные; 3 — финальный босс «Шпрехшталмейстер Тишины») =====
   const LEVELS=[
     { // Уровень 1 — аллея каруселей
-      obstacles:[{x:440,type:'cage'},{x:788,type:'crates'},{x:1147,type:'cage'},{x:1519,type:'crates'},{x:1853,type:'cage'}],
+      obstacles:[{x:440,type:'cage'},{x:788,type:'carousel'},{x:1147,type:'cage'},{x:1519,type:'crates'},{x:1853,type:'cage'}],
       enemies:[{x:600,type:'spark'},{x:930,type:'wrench'},{x:1400,type:'spark'},{x:2040,type:'wrench'}],
       gears:[{x:300},{x:990},{x:1315},{x:1665}],
       platforms:[],trampolines:[],rails:[],spikes:[],pits:[]
@@ -55,7 +56,7 @@
       boss:{hp:52,w:79,h:135,x:1900}
     }
   ];
-  let level=0, pendingLevel=0, levelReq=5, totalGears=0, shopNext=0;
+  let level=0, pendingLevel=0, levelReq=5, totalGears=0, shopNext=0, levelStartTotal=0;
   let upgrades={dmg:0,bigJump:0,hp:0,spd:0};
   let boss=null, bossShots=[];
   let obstacles=[], platforms=[], trampolines=[], railsArr=[], spikes=[], pits=[];
@@ -125,7 +126,7 @@
     totalGears-=SHOP_PRICE;upgrades[id]=1;saveCarry();renderShop();updateHud();sound(720,.1,'sine');
     const pr=$('#shop-purse');if(pr){pr.classList.remove('spent');void pr.offsetWidth;pr.classList.add('spent');}
   }
-  function saveCarry(){const prev=readSave()||{};save={...prev,level:shopNext,x:90,totalGears,upgrades};localStorage.setItem('nocturne-save',JSON.stringify(save));updateLoad();}
+  function saveCarry(){const prev=readSave()||{};save={...prev,level:shopNext,x:90,totalGears,upgrades,hp:3+upgrades.hp};localStorage.setItem('nocturne-save',JSON.stringify(save));updateLoad();}
   function setup(loaded,lvl){
     keys.clear();jumpQueued=false;restartQueued=false;$('#interact-prompt').classList.add('hidden');
     const restored=loaded&&save;
@@ -145,7 +146,7 @@
     // 2 случайных моба на уровне роняют шестерёнку
     const dropPool=enemies.filter(e=>e.x>-50);for(const e of shuffled(dropPool).slice(0,2))e.dropsGear=true;
     fireworks=[];noses=[];particles=[];time=0;mode='game';
-    menu.classList.add('hidden');settings.classList.add('hidden');pause.classList.add('hidden');ending.classList.add('hidden');diary.classList.add('hidden');hud.classList.remove('hidden');hint.classList.add('hidden');$('#gear-goal').classList.toggle('hidden',!!L.boss);$('#gear-bank').classList.remove('hidden');$('#controls-panel').classList.remove('hidden');updateHud();updateBossHud();
+    menu.classList.add('hidden');settings.classList.add('hidden');pause.classList.add('hidden');ending.classList.add('hidden');diary.classList.add('hidden');hud.classList.remove('hidden');hint.classList.add('hidden');$('#gear-goal').classList.toggle('hidden',!!L.boss);$('#gear-bank').classList.remove('hidden');$('#controls-panel').classList.remove('hidden');updateHud();updateBossHud();levelStartTotal=totalGears;
   }
   function saveGame(){save={level,x:Math.round(player.x),hp:player.hp,size:player.size,gears:player.gears,totalGears:totalGears,upgrades,collected:player.collected,defeated:enemies.filter(e=>!e.alive).map(e=>e.id)};localStorage.setItem('nocturne-save',JSON.stringify(save));updateLoad();}
   function clearSave(){save=null;localStorage.removeItem('nocturne-save');updateLoad();}
@@ -294,12 +295,12 @@
     // рельсы: ускорение, пока игрок стоит на них
     const onRails=player.onGround&&player.y+player.h>=GROUND-1&&railsArr.some(r=>player.x>r.x&&player.x<r.x+r.w);
     const vx=(keys.has('right')?1:0)-(keys.has('left')?1:0);player.wallTimer=Math.max(0,player.wallTimer-dt);if(player.wallTimer<=0)player.wallSide=0;
-    if(vx){const beforeX=player.x;const spd=(player.size==='small'?SMALL.speed:BIG.speed)*(onRails?1.6:1)*(1+upgrades.spd*.1);player.x+=vx*spd*dt;for(const o of obstacles){const L=obstacleLeft(o),R=obstacleRight(o);if(player.x+player.w/2>L&&player.x-player.w/2<R&&player.y+player.h>obstacleTopAt(o,player.x)+2){const dl=player.x+player.w/2-L,dr=R-(player.x-player.w/2);if(dl<dr){player.x=L-player.w/2;player.wallSide=1;}else{player.x=R+player.w/2;player.wallSide=-1;}player.wallTimer=.18;}}player.dir=Math.sign(vx);player.moving=player.onGround&&Math.abs(player.x-beforeX)>.1;if(player.moving)player.walk+=dt*(player.size==='small'?13:9)*(onRails?1.6:1);else player.walk=Math.max(0,player.walk-dt*9);}else{player.moving=false;player.walk=Math.max(0,player.walk-dt*9);}
+    if(vx){const beforeX=player.x;const spd=(player.size==='small'?SMALL.speed:BIG.speed)*(onRails?1.6:1)*(1+upgrades.spd*.1);player.x+=vx*spd*dt;for(const o of obstacles){const L=obstacleLeft(o),R=obstacleRight(o);if(player.x+player.w/2>L&&player.x-player.w/2<R&&player.y+player.h>obstacleTopAt(o,player.x)+2){const dl=player.x+player.w/2-L,dr=R-(player.x-player.w/2);if(dl<dr){player.x=L-player.w/2;player.wallSide=1;}else{player.x=R+player.w/2;player.wallSide=-1;}player.wallTimer=.28;}}player.dir=Math.sign(vx);player.moving=player.onGround&&Math.abs(player.x-beforeX)>.1;if(player.moving)player.walk+=dt*(player.size==='small'?13:9)*(onRails?1.6:1);else player.walk=Math.max(0,player.walk-dt*9);}else{player.moving=false;player.walk=Math.max(0,player.walk-dt*9);}
     if(bossSolid()&&player.y+player.h>boss.bodyTop+2&&player.x+player.w/2>boss.bodyLeft&&player.x-player.w/2<boss.bodyRight){
       const dl=player.x+player.w/2-boss.bodyLeft,dr=boss.bodyRight-(player.x-player.w/2);
       if(dl<dr){player.x=boss.bodyLeft-player.w/2;player.wallSide=1;}else{player.x=boss.bodyRight+player.w/2;player.wallSide=-1;}
     }
-    if(jumpPressed&&player.size==='small'){if(player.onGround){player.vy=-SMALL.jump;player.onGround=false;player.jumpCount=1;sound(300,.06,'sine');}else if(player.wallSide){player.vy=-650;player.x+=-player.wallSide*9;player.dir=-player.wallSide;player.wallSide=0;player.wallTimer=0;player.jumpCount=Math.min(2,player.jumpCount+1);sound(360,.08,'sine');}else if(player.jumpCount<2){player.vy=-590;player.jumpCount++;sound(380,.06,'sine');}}
+    if(jumpPressed&&player.size==='small'){if(player.onGround){player.vy=-SMALL.jump;player.onGround=false;player.jumpCount=1;sound(300,.06,'sine');}else if(player.wallSide){player.vy=-690;player.x+=-player.wallSide*14;player.dir=-player.wallSide;player.wallSide=0;player.wallTimer=0;player.jumpCount=Math.min(2,player.jumpCount+1);sound(360,.08,'sine');}else if(player.jumpCount<2){player.vy=-590;player.jumpCount++;sound(380,.06,'sine');}}
     else if(jumpPressed&&player.size==='big'&&upgrades.bigJump&&player.onGround){player.vy=-BIG.jump;player.onGround=false;player.jumpCount=1;sound(280,.07,'sine');}
     const oldBottom=player.y+player.h;player.vy+=1550*dt;player.y+=player.vy*dt;player.onGround=false;
     // прыжок на врага сверху: враг уничтожается, клоун отскакивает вверх
@@ -348,7 +349,7 @@
     for(let i=noses.length-1;i>=0;i--){const p=noses[i],nx=p.x+p.vx*dt;p.life-=dt;if(Math.random()<.35)particles.push({x:p.x-p.vx*.02,y:p.y,vx:(Math.random()-.5)*20,vy:(Math.random()-.5)*20,life:.2,color:'#f4d8d1'});let hit=boxHitsObstacle(nx,p.y,4);if(!hit)for(const e of enemies){if(e.alive&&Math.abs(nx-e.x)<24&&Math.abs(p.y-(e.y+14))<30){defeat(e,p.damage);hit=true;break;}}
     if(!hit&&boss)hit=bossHit(nx,p.y,p.damage);p.x=nx;if(hit||p.life<=0||p.x<camera-30||p.x>camera+W+30){if(hit)for(let n=0;n<4;n++)particles.push({x:p.x,y:p.y,vx:(Math.random()-.5)*75,vy:(Math.random()-.5)*75,life:.25,color:'#f4d8d1'});noses.splice(i,1);}}
     for(let i=particles.length-1;i>=0;i--){let p=particles[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;if(p.life<=0)particles.splice(i,1);}
-    if(restartQueued){restartQueued=false;clearSave();setup(false,level);return;}
+    if(restartQueued){restartQueued=false;totalGears=levelStartTotal;clearSave();setup(false,level);return;}
     player.x=Math.max(player.w/2+5,Math.min(WORLD+40,player.x));camera=Math.max(0,Math.min(WORLD-W,(player.x-W*.4)));$('#progress-fill').style.width=(Math.min(100,player.x/(WORLD-140)*100))+'%';
     const nearest=gears.some(canReachGear);$('#interact-prompt').classList.toggle('hidden',!nearest);
     if(!LEVELS[level].boss&&player.x>=WORLD){
@@ -380,7 +381,7 @@
     for(const e of enemies)if(e.alive)drawNpc(e);
     for(const p of fireworks){rect(p.x-5,p.y-5,10,10,'#ffd36d');rect(p.x-2,p.y-9,4,4,'#fff2bd')}
     for(const p of bossShots){ctx.save();ctx.globalAlpha=Math.max(0,Math.min(.65,p.life));ctx.strokeStyle='#ffd36d';ctx.lineWidth=4;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.stroke();ctx.globalAlpha*=.35;ctx.lineWidth=10;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.stroke();ctx.restore();}
-    for(const p of noses){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(Math.sin(time*22+p.x*.1)*.35);rect(-4,-4,8,8,'#f2d9d1');rect(-2,-2,4,4,'#d74357');rect(-1,-6,2,2,'#fff0d4');ctx.restore()}
+    for(const p of noses){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(Math.sin(time*22+p.x*.1)*.35);rect(-4,-4,8,8,'#e23b4e');rect(-2,-2,4,4,'#ff7a86');rect(-1,-6,2,2,'#ffd6da');ctx.restore()}
     drawClown(player);
     for(const p of particles)rect(p.x,p.y,4,4,p.color);
     if(!LEVELS[level].boss&&player.x>WORLD-300){ctx.fillStyle='#eedcac';ctx.font='16px monospace';ctx.fillText(level+1<LEVELS.length?'ДАЛЕЕ →':'ЗАНАВЕС',WORLD-200,GROUND-83)}
@@ -416,15 +417,18 @@
   }
   // цельный спрайт с кадрированием по видимой области: ноги точно на поверхности,
   // тело не разрезается на части — руки и шов больше не «отрываются»
-  function drawWalkingSprite(img,x,bottom,targetH,phase,moving,flip){
+  function drawWalkingSprite(img,x,bottom,targetH,phase,moving,flip,tilt=0){
     if(!img.complete||!img.naturalWidth)return;
     // браузер может запретить чтение пикселей (file:// → «испорченный» canvas): тогда _bbox
     // не измерен — рисуем по полному изображению, чтобы персонаж не пропадал с экрана
     const b=img._bbox||{x:0,y:0,w:img.naturalWidth,h:img.naturalHeight},h=targetH,w=b.w/b.h*h;
-    const bob=moving?-Math.abs(Math.sin(phase*2))*1.4:0;
+    const step=Math.sin(phase*2);
+    const bob=moving?-Math.abs(step)*2.4:0;
     ctx.save();
-    if(flip){ctx.translate(Math.round(x)*2,0);ctx.scale(-1,1);}
-    ctx.drawImage(img,b.x,b.y,b.w,b.h,Math.round(x-w/2),Math.round(bottom-h+bob),Math.round(w),Math.round(h));
+    ctx.translate(Math.round(x),Math.round(bottom+bob));
+    if(flip)ctx.scale(-1,1);
+    if(tilt)ctx.rotate(tilt);
+    ctx.drawImage(img,b.x,b.y,b.w,b.h,-Math.round(w/2),-Math.round(h),Math.round(w),Math.round(h));
     ctx.restore();
   }
   function drawGear(g){const bob=Math.round(Math.sin(time*4+g.id)*2),x=g.x,y=g.y+bob;rect(x-7,y-3,14,6,'#d39b3b');rect(x-3,y-7,6,14,'#d39b3b');rect(x-4,y-4,8,8,'#f3d27b');rect(x-2,y-2,4,4,'#38223b');rect(x-1,y-7,2,2,'#fff0ae');}
@@ -447,7 +451,7 @@
     rect(fx-3,y0-4,4,4,'#ffe9c9');
     ctx.restore();
   }
-  function drawClown(p){if(p.invuln>0&&Math.floor(time*14)%2)return;drawWalkingSprite(clownSprite,p.x,p.y+p.h,p.h*1.3,p.walk,p.moving,p.dir<0);drawMelee(p);}
+  function drawClown(p){if(p.invuln>0&&Math.floor(time*14)%2)return;const tilt=p.onGround?(p.moving?Math.sin(p.walk*2)*0.05:0):Math.max(-0.14,Math.min(0.18,p.vy/4800));const poseH=p.onGround?p.h*1.3:(p.vy<0?p.h*1.36:p.h*1.26);drawWalkingSprite(clownSprite,p.x,p.y+p.h,poseH,p.walk,p.moving,p.dir<0,tilt);drawMelee(p);}
   function drawNpc(e){
     const img=npcSprites[e.spriteName],base=e.y+43;
     drawWalkingSprite(img,e.x,base,54,e.walk,e.moving,e.dir<0);
@@ -487,6 +491,14 @@
     ctx.restore();
   }
   // ===== УРОВЕНЬ 3: БОСС «ШПРЕХШТАЛМЕЙСТЕР ТИШИНЫ» =====
+  function bossSafeX(x){
+    for(const d of [0,80,-80,160,-160,240,-240,320,-320]){
+      const c=x+d;if(c<130||c>WORLD-130)continue;
+      let ok=true;for(const o of obstacles){if(c+52>obstacleLeft(o)&&c-52<obstacleRight(o)){ok=false;break;}}
+      if(ok)return c;
+    }
+    return Math.max(130,Math.min(WORLD-130,x));
+  }
   function makeBoss(cfg){
     return {hp:cfg.hp,maxHp:cfg.hp,x:cfg.x,y:GROUND,vx:0,vy:0,dir:-1,w:cfg.w,h:cfg.h,
       state:'intro',timer:1.4,daze:0,hit:0,dead:false,dyingT:0,
@@ -615,7 +627,7 @@
       case 'blastFire':b.arm=1;b.lean=b.dir*2;b.blastT+=dt;
         if(b.ringN<3&&b.blastT>=.1*(b.ringN+1)){b.ringN++;bossShots.push({x:b.x+b.dir*70,y:b.y-60,vx:b.dir*300,r:12,life:1.4});sound(520,.08,'square');}
         if(b.blastT>=.45){b.state='walk';b.timer=1.2;}break;
-      case 'burrowDown':b.y+=dt*280;b.dust=Math.min(1,b.dust+dt*4);if(b.y>GROUND+150){b.y=GROUND+150;b.state='burrowMove';b.timer=.85;b.targetX=Math.max(130,Math.min(WORLD-130,px));}break;
+      case 'burrowDown':b.y+=dt*280;b.dust=Math.min(1,b.dust+dt*4);if(b.y>GROUND+150){b.y=GROUND+150;b.state='burrowMove';b.timer=.85;b.targetX=bossSafeX(Math.max(130,Math.min(WORLD-130,px)));}break;
       case 'burrowMove':b.timer-=dt;if(b.timer<=0){b.x=b.targetX;b.state='erupt';b.eruptT=0;}break;
       case 'erupt':b.eruptT+=dt;b.y=GROUND+150-Math.min(1,b.eruptT/.28)*150;if(b.eruptT>=.28){b.y=GROUND;bossErupt();b.state='daze';b.daze=1.5;b.burrowCd=6.5;}break;
       case 'daze':b.daze-=dt;b.walkPhase+=dt*2;b.canopy=Math.max(0,b.canopy-dt*3);b.crouch=6;if(b.daze<=0){b.state='walk';b.timer=1.2;}break;
