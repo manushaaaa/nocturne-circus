@@ -14,6 +14,8 @@
 |---|---|
 | Проект Construct 3 (`.c3p`) | [Скачать напрямую](https://manushaaaa.github.io/nocturne-circus/construct/Nocturne-Circus-Events.c3p) |
 | Всё вместе: игра, исходники, Construct, документы | [Архив (83 МБ)](https://github.com/manushaaaa/nocturne-circus/releases/latest) |
+| **Lite-игра из Construct** (собрана экспортом, влезает в Free Edition) | [Играть](https://manushaaaa.github.io/nocturne-circus/lite/) · [ZIP](https://github.com/manushaaaa/nocturne-circus/releases/latest) |
+| **Lite-проект Construct** (один уровень, лимиты Free Edition) | [Nocturne-Circus-Lite.c3p](https://manushaaaa.github.io/nocturne-circus/construct/Nocturne-Circus-Lite.c3p) |
 
 Ни ссылка на игру, ни файлы не требуют входа в аккаунт.
 Страница со всеми кнопками: https://manushaaaa.github.io/nocturne-circus/download.html
