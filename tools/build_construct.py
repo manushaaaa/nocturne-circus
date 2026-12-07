@@ -35,17 +35,37 @@ IB = {}
 IB["bg"] = copy_img(os.path.join(SRC, "circus-bg.png"), "background-default-000.png")
 IB["cage"] = copy_img(os.path.join(SRC, "obstacle-cage.png"), "cage-default-000.png")
 IB["crates"] = copy_img(os.path.join(SRC, "obstacle-crates.png"), "crates-default-000.png")
+IB["carousel"] = copy_img(os.path.join(SRC, "obstacle-carousel.png"), "carousel-default-000.png")
 IB["boss"] = copy_img(os.path.join(SRC, "boss-harlequin.png"), "boss-default-000.png")
 
-# clown: one distinct frame per direction (identical images with different ids break the loader)
-clown_frames = {"Walk_Right": 1, "Walk_Left": 1, "Walk_Down": 1, "Walk_Up": 1}
-for ai, (anim, n) in enumerate(clown_frames.items()):
-    for i in range(n):
-        src = os.path.join(SRC, "clown-sprite.png")
-        im = Image.open(src).convert("RGBA")
-        im.putpixel((0, 0), (ai * 17 + 1, ai * 29 + 7, ai * 41 + 13, 1))
-        im.save(os.path.join(OUT, "images", "clown-%s-%03d.png" % (anim.lower(), i)))
-IB["clown"] = (1086, 1448)
+def clown_crop():
+    im = Image.open(os.path.join(SRC, "clown-sprite.png")).convert("RGBA")
+    b = im.getbbox()
+    return im.crop(b) if b else im
+
+def shift_img(img, dx, dy):
+    canvas = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    canvas.paste(img, (dx, dy))
+    return canvas
+
+# clown: несколько кадров на анимацию, чтобы ходьба/прыжок/падение/удар читались
+clown_base = clown_crop()
+clown_defs = {
+    "Walk_Right": ([(0, 0), (5, -12), (0, 0), (-4, -9)], True, 9),
+    "Walk_Left": ([(0, 0), (-5, -12), (0, 0), (4, -9)], True, 9),
+    "Walk_Down": ([(0, 0), (0, -5)], True, 3),
+    "Walk_Up": ([(0, -8), (0, -16)], False, 6),
+    "Fall": ([(0, -4), (0, 2)], True, 6),
+    "Attack": ([(0, 0), (16, -8), (7, -3)], False, 14),
+}
+CLOWN_SIZES = {}
+_clown_img_id = 100
+for _anim, (_seq, _loop, _speed) in clown_defs.items():
+    CLOWN_SIZES[_anim] = []
+    for i, (dx, dy) in enumerate(_seq):
+        im = shift_img(clown_base, dx, dy)
+        im.save(os.path.join(OUT, "images", "clown-%s-%03d.png" % (_anim.lower(), i)))
+        CLOWN_SIZES[_anim].append(im.size)
 
 # enemies: three melee variants
 enemy_frames = ["melee-01-gearbrawler.png", "melee-02-pipewrench-automaton.png", "melee-03-spring-hammer-toy.png"]
@@ -198,6 +218,9 @@ objects["Cage"] = sprite_object("Cage", [
 objects["Crates"] = sprite_object("Crates", [
     animation("Default", [frame(IB["crates"][0], IB["crates"][1], 0.5, 1, 11, True)])
 ], [("solid", "Solid")])
+objects["Carousel"] = sprite_object("Carousel", [
+    animation("Default", [frame(IB["carousel"][0], IB["carousel"][1], 0.5, 1, 12, True)])
+], [("solid", "Solid")])
 
 objects["Player_Base"] = sprite_object("Player_Base", [
     animation("Default", [frame(27, 42, 0.5, 1, 20, True)])
@@ -207,8 +230,13 @@ objects["Player_Base"] = sprite_object("Player_Base", [
 ])
 
 clown_anims = []
-for ai, (anim, n) in enumerate(clown_frames.items()):
-    clown_anims.append(animation(anim, [frame(IB["clown"][0], IB["clown"][1], 0.5, 1, 100 + ai * 10 + i, True) for i in range(n)]))
+_clown_id = 100
+for _anim, (_seq, _loop, _speed) in clown_defs.items():
+    _frames = []
+    for _i, (_w, _h) in enumerate(CLOWN_SIZES[_anim]):
+        _frames.append(frame(_w, _h, 0.5, 1, _clown_id, True))
+        _clown_id += 1
+    clown_anims.append(animation(_anim, _frames, _loop, _speed))
 objects["Clown"] = sprite_object("Clown", clown_anims)
 
 objects["Gear"] = sprite_object("Gear", [
@@ -346,6 +374,9 @@ def cage(x):
 def crates(x):
     return draw_instance("Crates", x, 600, 110, 76, 0.5, 1, behaviors=solid_b())
 
+def carousel(x):
+    return draw_instance("Carousel", x, 600, 280, 195, 0.5, 1, behaviors=solid_b())
+
 def gear(x, y):
     return draw_instance("Gear", x, y, 32, 32, 0.5, 0.5, behaviors={})
 
@@ -373,9 +404,9 @@ def clown(x=90, y=600):
 def platform(x, y, w, h=24):
     return draw_instance("Ground", x, y, w, h, 0, 0, props=dict(TILED_PROPS), behaviors=solid_b())
 
-L1_game = [ground_seg(0, 1280), cage(400), cage(1000), crates(700), crates(1150),
-           rail(150, 100), spike(560), trampoline(840), shooter(1250),
-           gear(200, 556), gear(560, 556), gear(620, 556), gear(820, 556), gear(1160, 480), gear(1230, 556),
+L1_game = [ground_seg(0, 1280), cage(400), cage(1000), carousel(700), crates(1150),
+           rail(150, 100), spike(530), trampoline(250), shooter(1250),
+           gear(200, 556), gear(480, 556), gear(900, 556), gear(1160, 480), gear(1230, 556),
            enemy(620), enemy(900), enemy(1210), player(), clown()]
 L1_ui = [text_instance("HUD_Gears", "ШЕСТЕРЁНКИ: 0 / 5", 20, 14, 380, 26),
          text_instance("HUD_HP", "♥♥♥", 20, 42, 200, 26),
@@ -534,6 +565,7 @@ events += [
     static_var("maxhp", 3, "Максимум сердец"),
     static_var("gears", 0, "Собрано шестерёнок на уровне"),
     static_var("coins", 0, "Всего шестерёнок за игру"),
+    static_var("levelStartCoins", 0, "Шестерёнки на старте уровня (для отката при смерти)"),
     static_var("upg_hp", 0, "Улучшение здоровья"),
     static_var("upg_spd", 0, "Улучшение скорости"),
     static_var("upg_dmg", 0, "Улучшение урона"),
@@ -568,6 +600,7 @@ def heart_text():
 events.append(group("Старт уровня", "Сброс формы, здоровья и HUD при входе в сцену.", [
     block([c("on-start-of-layout")], [
         set_var("gears", "0"),
+        set_var("levelStartCoins", "coins"),
         set_var("form", "0"),
         set_var("dir", "1"),
         set_var("baseSpeed", "300 * (1 + upg_spd * 0.1)"),
@@ -678,6 +711,9 @@ events.append(group("Управление", "Стрелки или WASD. Пры�
     block([c("on-landed", "Player_Base", behavior="Platform")], [
         a("set-animation", "Clown", {"animation": '"Walk_Down"', "from": "beginning"})
     ]),
+    block([c("is-falling", "Player_Base", behavior="Platform")], [
+        a("set-animation", "Clown", {"animation": '"Fall"', "from": "current-frame"})
+    ]),
     block([c("every-tick")], [
         a("set-position", "Clown", {"x": "Player_Base.X", "y": "Player_Base.Y"})
     ]),
@@ -686,6 +722,7 @@ events.append(group("Управление", "Стрелки или WASD. Пры�
 # ---------------- attack ----------------
 events.append(group("Атака", "Маленький бросает нос, большой бьёт пружиной вблизи.", [
     block([key_pressed(74), cmp_var("form", 0, "0")], [
+        a("set-animation", "Clown", {"animation": '"Attack"', "from": "beginning"}),
         a("create-object", "System", {
             "object-to-create": "Nose", "layer": '"Scene"',
             "x": "Player_Base.X + dir * 24", "y": "Player_Base.Y - 25",
@@ -694,11 +731,15 @@ events.append(group("Атака", "Маленький бросает нос, б�
         a("set-speed", "Nose", {"speed": "420"}, behavior="Bullet"),
     ]),
     block([key_pressed(74), cmp_var("form", 1, "1")], [
+        a("set-animation", "Clown", {"animation": '"Attack"', "from": "beginning"}),
         a("create-object", "System", {
             "object-to-create": "HitBox", "layer": '"Scene"',
             "x": "Player_Base.X + dir * 40", "y": "Player_Base.Y - 30",
             "create-hierarchy": False, "template-name": '""'}),
         a("start-timer", "HitBox", {"duration": "0.12", "type": "once", "tag": '"hit"'}, behavior="Timer"),
+    ]),
+    block([c("on-animation-finished", "Clown", {"animation": '"Attack"'})], [
+        a("set-animation", "Clown", {"animation": '"Walk_Down"', "from": "beginning"})
     ]),
 ]))
 
@@ -795,7 +836,7 @@ events.append(group("Здоровье", "Сердца, урон и рестар�
          a("set-position", "Player_Base", {"x": "90", "y": "600"}),
      ],
      "children": [
-         block([cmp_var("hp", 3, "0")], [a("restart-layout")]),
+         block([cmp_var("hp", 3, "0")], [set_var("coins", "levelStartCoins"), set_var("gears", "0"), a("restart-layout")]),
      ],
      "sid": sid()},
     block([c("on-collision-with-another-object", "Player_Base", {"object": "Enemy"})], [call("HurtPlayer")]),
@@ -806,7 +847,8 @@ events.append(group("Здоровье", "Сердца, урон и рестар�
         a("destroy", "Spark"),
         call("HurtPlayer"),
     ]),
-    block([c("compare-y", "Player_Base", {"comparison": 4, "y-co-ordinate": "LayoutHeight + 80"})], [a("restart-layout")]),
+    block([c("compare-y", "Player_Base", {"comparison": 4, "y-co-ordinate": "LayoutHeight + 80"})], [
+        set_var("coins", "levelStartCoins"), set_var("gears", "0"), a("restart-layout")]),
 ]))
 
 # ---------------- hazards ----------------
@@ -883,6 +925,12 @@ events.append(group("Босс", "Хранитель Тишины: залпы и�
         a("set-angle-of-motion", "Spark", {"angle": "angle(Boss.X, Boss.Y - 70, Player_Base.X, Player_Base.Y - 20)"}, behavior="Bullet"),
         a("set-speed", "Spark", {"speed": "300"}, behavior="Bullet"),
     ]),
+    block([c("every-tick"), layout_is("Level 3"),
+           c("compare-x", "Boss", {"comparison": 4, "x-co-ordinate": "1180"})], [
+        a("set-position", "Boss", {"x": "1180", "y": "Boss.Y"})]),
+    block([c("every-tick"), layout_is("Level 3"),
+           c("compare-x", "Boss", {"comparison": 2, "x-co-ordinate": "960"})], [
+        a("set-position", "Boss", {"x": "960", "y": "Boss.Y"})]),
 ]))
 
 # ---------------- finish ----------------
@@ -980,7 +1028,7 @@ events.append(group("Магазин", "Улучшения за шестерён�
         a("set-text", "Shop_Damage", {"text": '"УРОН +1 — 4   (куплено: " & upg_dmg & ")"'}),
     ]),
     block([click_obj("Shop_HP"), cmp_var("coins", 5, "3"), cmp_var("upg_hp", 3, "2")], [
-        set_var("coins", "coins - 3"), set_var("upg_hp", "upg_hp + 1"),
+        set_var("coins", "coins - 3"), set_var("upg_hp", "upg_hp + 1"), set_var("maxhp", "3 + upg_hp"), set_var("hp", "maxhp"),
         a("set-text", "Shop_Coins", {"text": '"ШЕСТЕРЁНКИ: " & coins'}),
         a("set-text", "Shop_HP", {"text": '"СЕРДЦА +1 — 3   (куплено: " & upg_hp & ")"'}),
     ]),
