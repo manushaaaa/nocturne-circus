@@ -71,6 +71,21 @@
       <section id="ending" class="overlay dialog hidden">
         <div class="dialog-card ending-card"><p class="eyebrow">ФИНАЛ · ГЛАВНАЯ КАРУСЕЛЬ РАДОСТИ</p><h2>ПАРК<br>ПРОСНУЛСЯ</h2><p>Хранитель Тишины повержен. Карусель снова поёт,<br>огоньки горят, а Клёпа дарит смех.</p><button data-action="menu" class="primary">В главное меню <i>↗</i></button></div>
       </section>
+      <section id="death" class="overlay dialog death-screen hidden">
+        <div class="dialog-card death-card">
+          <p class="eyebrow">АНТРАКТ ОКОНЧЕН</p>
+          <h2>ТИШИНА<br>ПОБЕДИЛА</h2>
+          <p class="death-cause" id="death-cause">УДАР</p>
+          <div class="death-stats">
+            <div><span>ВРЕМЯ</span><b id="death-time">0:00</b></div>
+            <div><span>ШЕСТЕРЁНОК</span><b id="death-gears">0 / 3</b></div>
+            <div><span>СМЕРТЕЙ</span><b id="death-count">1</b></div>
+          </div>
+          <button data-action="retry" class="primary">Повторить уровень <i>↻</i></button>
+          <button data-action="menu">В главное меню <i>←</i></button>
+          <p class="small-note">Шестерёнки, собранные на уровне, сбрасываются</p>
+        </div>
+      </section>
       <div class="hud hidden" id="hud"><span class="brand-mini">✦ NOCTURNE CIRCUS</span><span class="level-badge" id="level-label">УРОВЕНЬ 1 / 3</span><span class="size-badge" id="size-label">МАЛЕНЬКИЙ</span><span class="progress"><i id="progress-fill"></i></span><span class="hud-right"><span id="hearts">♥♥♥</span><kbd data-action="pause" id="hud-esc" title="Пауза">ESC</kbd></span></div>
       <div class="boss-bar hidden" id="boss-bar"><span class="boss-name">ХРАНИТЕЛЬ ТИШИНЫ · ШПРЕХШТАЛМЕЙСТЕР</span><i><b id="boss-fill"></b></i></div>
       <aside class="controls-panel hidden" id="controls-panel" aria-label="Управление">

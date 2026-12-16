@@ -1,0 +1,36 @@
+Background: plugin=Sprite 1672x941 origin=(0,0) anims=['Default']
+Ground: plugin=TiledBg keys=['name', 'plugin-id', 'sid', 'isGlobal', 'instanceVariables', 'behaviorTypes', 'effectTypes', 'image'] w=None h=None
+Spike: plugin=Sprite 48x24 origin=(0.5,1) anims=['Default']
+Rail: plugin=Sprite 64x10 origin=(0.5,1) anims=['Default']
+Trampoline: plugin=Sprite 64x20 origin=(0.5,1) anims=['Default']
+Gear: plugin=Sprite 32x32 origin=(0.5,0.5) anims=['Default']
+Nose: plugin=Sprite 16x16 origin=(0.5,0.5) anims=['Default']
+Spark: plugin=Sprite 12x12 origin=(0.5,0.5) anims=['Default']
+HitBox: plugin=Sprite 60x60 origin=(0.5,0.5) anims=['Default']
+Crates: plugin=Sprite 1402x1122 origin=(0.5,1) anims=['Default']
+Carousel: plugin=Sprite 1380x963 origin=(0.5,1) anims=['Default']
+LAYOUT Level 1: 1280x720 layers=['Scene', 'UI']
+  [Scene] Background x=0 y=0 w=0 h=0 anim=None frame=None
+  [Scene] Ground x=0 y=0 w=0 h=0 anim=None frame=None
+  [Scene] Cage x=0 y=0 w=0 h=0 anim=None frame=None
+  [Scene] Cage x=0 y=0 w=0 h=0 anim=None frame=None
+  [Scene] Carousel x=0 y=0 w=0 h=0 anim=None frame=None
+  [Scene] Crates x=0 y=0 w=0 h=0 anim=None frame=None
+  [Scene] Rail x=0 y=0 w=0 h=0 anim=None frame=None
+  [Scene] Spike x=0 y=0 w=0 h=0 anim=None frame=None
+  [Scene] Trampoline x=0 y=0 w=0 h=0 anim=None frame=None
+  [Scene] Shooter x=0 y=0 w=0 h=0 anim=None frame=None
+  [Scene] Gear x=0 y=0 w=0 h=0 anim=None frame=None
+  [Scene] Gear x=0 y=0 w=0 h=0 anim=None frame=None
+  [Scene] Gear x=0 y=0 w=0 h=0 anim=None frame=None
+  [Scene] Gear x=0 y=0 w=0 h=0 anim=None frame=None
+  [Scene] Gear x=0 y=0 w=0 h=0 anim=None frame=None
+  [Scene] Enemy x=0 y=0 w=0 h=0 anim=None frame=None
+  [Scene] Enemy x=0 y=0 w=0 h=0 anim=None frame=None
+  [Scene] Enemy x=0 y=0 w=0 h=0 anim=None frame=None
+  [Scene] Player_Base x=0 y=0 w=0 h=0 anim=None frame=None
+  [Scene] Clown x=0 y=0 w=0 h=0 anim=None frame=None
+  [UI] HUD_Gears x=0 y=0 w=0 h=0 anim=None frame=None
+  [UI] HUD_HP x=0 y=0 w=0 h=0 anim=None frame=None
+  [UI] HUD_Hint x=0 y=0 w=0 h=0 anim=None frame=None
+  [UI] Pause_Text x=0 y=0 w=0 h=0 anim=None frame=None
